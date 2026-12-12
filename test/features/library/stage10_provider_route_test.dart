@@ -255,6 +255,7 @@ void main() {
           auth.dispose();
           await database.close();
         });
+        await fixtureTransferMarks(tester);
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.build(
@@ -587,6 +588,7 @@ void main() {
       });
 
       try {
+        await fixtureTransferMarks(tester);
         await http.runWithClient(() async {
           await tester.pumpWidget(
             MaterialApp(

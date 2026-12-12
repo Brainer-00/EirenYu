@@ -490,6 +490,7 @@ void main() {
       await getIt.unregister<LibraryService>();
       await getIt.unregister<ProfileAuthService>();
     });
+    await fixtureTransferMarks(tester);
     await tester.pumpWidget(
       app(const LibraryTransferScreen(), EirenYuPalette.light),
     );
