@@ -15,13 +15,14 @@ The stable release was published on December 13, 2026 in Pakistan local time. Th
 - [x] [Stable public release](https://github.com/Brainer-00/EirenYu/releases/tag/v2.0.0) includes the unsigned IPA, matching checksum and fresh-install notice. The previous v1 release remains available.
 - [x] Maintainer confirmed the v1 update notification displays the revised plain-text notes cleanly. The published IPA and tag were not changed.
 
+- [x] Maintainer confirmed on an installed EirenYu v2 app that App Update reports the installed version as up to date and What's New displays the full published release notes.
+
 ### Additional device and distribution checks
 
 The items below are retained for explicit verification; automated checks and general device acceptance do not establish each individual result.
 
 - [ ] Verify existing-account library restoration, account switching, logout and independent storage on a device.
 - [ ] Verify live AniList consent and import, Files and Share, and actual alternate icon selection on a device.
-- [ ] Verify the live v2 App Update screen recognizes the published release as current and displays release notes correctly.
 - [ ] Record final verification of artwork/provider-mark distribution rights and private security-alert settings.
 
 See the [MangaBaka iOS v1.0.0 historical release record](RELEASE_HISTORY_V1.md) for the earlier project.
