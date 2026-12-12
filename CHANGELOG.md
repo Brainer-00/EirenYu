@@ -4,7 +4,9 @@ This changelog covers EirenYu and the original MangaBaka iOS release.
 
 ## EirenYu 2.0.0
 
-Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhone and iPad. From finding your next favorite manga to organizing your library and exploring your reading habits, v2.0.0 brings a much more personal experience.
+Hey everyone! I know it's been a while, but here we are. v2.0.0 is finally here, and MangaBaka iOS has a new name: **EirenYu**.
+
+What started as a few improvements turned into a much bigger update than I originally planned. There are new ways to organize your library, a lot more to discover, more control over how the app looks, and even a dice button for when you can't decide what to read next. (Choosing something from your Plan to Read list is apparently too easy.)
 
 **Coming from MangaBaka iOS v1?** EirenYu installs as a separate app. Sign in with your existing MangaBaka account and check that your library is there before removing the old app. Local preferences, cached data and other local-only information do not transfer automatically.
 
@@ -15,6 +17,7 @@ Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhon
 - **My Lists & Collections:** create and manage personal lists, organize library entries into collections, and search within them.
 - **Stacks:** create and edit curated Stacks, start with a private draft, publish eligible Stacks, discover public Stacks, and save, follow or vote on them. View your created, saved and followed Stacks separately.
 - Add selected titles from a Stack to your library in one operation. Sort Stack contents by their original order, series rating or your reading status.
+- **Long-press quick actions:** press and hold a supported series cover to open an iOS-style cover preview and action menu. View details, add to Library, edit an entry, update progress, rate the series, add it to a Stack or share it, depending on your account permissions and the title's Library status.
 
 **Discovery**
 
@@ -66,7 +69,8 @@ Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhon
 - **Mix redesign:** a persistent seed picker with catalogue search, removable selected titles, suggested related seeds and support for up to 25 seed series. Change seeds without rebuilding your entire selection.
 - Adjust popularity influence from Off to Strong, apply supported filters, and sort by best match, most/least popular or highest/lowest rated. Results load through genuine pagination, and alternative sorting considers the available result set rather than only the first page.
 - A multicolor **Mix DNA** breakdown shows the relative tag weights driving recommendations. Seed titles and duplicate results are excluded from the recommendations.
-- Consistent title cards show community ratings, tracking progress and relevant metadata across discovery, Library and detail screens.
+- **Personal vs. community ratings:** titles in your Library show your own score with a filled yellow star; titles outside your Library show their community score with an outlined yellow star. Unrated Library entries stay unrated rather than displaying a misleading community score. Ratings use a consistent 0–100 scale and yellow star styling.
+- Consistent title cards show relevant tracking progress and metadata across discovery and Library screens.
 
 **Titles & tracking**
 
@@ -74,7 +78,7 @@ Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhon
 - **Title language priorities:** reorder preferred title languages in Settings to control which title appears throughout the app.
 - **Alternative Titles:** an expandable section in Series Details with known native, romanized and alternate names, language labels where available, and individual copy buttons.
 - A shared reading-entry editor with status, chapter and volume progress, personal score, start/finish dates, rereads, priority, Markdown notes, reading links, visibility and list memberships.
-- Improved compact tracking sheets, chapter completion actions, progress display, progress-reset confirmation and library quick-add controls.
+- **Quick progress:** update a tracked title directly from supported cards using the +1 chapter button. Improved compact tracking sheets, chapter completion actions, remaining progress, progress-reset confirmation and library quick-add controls.
 - Refined Series Details, cover previews and selection, publisher relationships, expandable information, rating presentation and consistent artwork blur controls.
 
 **Design, motion & settings**
@@ -110,7 +114,9 @@ Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhon
 
 Download **EirenYu-v2.0.0-unsigned.ipa** and its matching SHA-256 checksum from the GitHub release. Verify the checksum, then sign and install the IPA using your iOS sideloading tool.
 
-EirenYu is independent and open source, built for MangaBaka. AniList support is for importing, not two-way tracking. Thank you for trying the app and sharing your feedback.
+EirenYu is still an independent, open-source app built for MangaBaka. AniList support is for importing, not two-way tracking.
+
+Thanks for sticking around, trying the builds and sharing your feedback. I hope you enjoy this one. Now go read something!
 
 See the [v2.0.0 release notes](docs/releases/v2.0.0.md).
 
