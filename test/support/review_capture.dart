@@ -157,3 +157,19 @@ Future<void> fixturePortraitArtwork(
     }
   });
 }
+
+// Keep transfer widget tests independent of the host's native image-cache
+// database. These are synthetic marks, not provider artwork verification.
+Future<void> fixtureTransferMarks(WidgetTester tester) => fixturePortraitArtwork(
+  tester,
+  const [
+    'https://mangabaka.org/images/logo.png',
+    'https://raw.githubusercontent.com/Oazzies/MangaBaka-App/'
+        '60c5e51c29a7451949f676eaf3aa19f902bc0328/assets/import/mangaupdates.png',
+    'https://comick.dev/static/icons/unicorn-256_maskable.png',
+    'https://raw.githubusercontent.com/hummingbird-me/kitsu-web/'
+        '2791b69cccfef97070697f6252b5d6e6f12864b0/src/assets/favicon-ios.png',
+  ],
+  [null, (32 * tester.view.devicePixelRatio).round()],
+  size: const Size(64, 64),
+);

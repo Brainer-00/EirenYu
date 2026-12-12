@@ -30,6 +30,7 @@ void main() {
       tester.view.physicalSize = const Size(393, 852);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
+      await fixtureTransferMarks(tester);
       final palette = direction == TextDirection.ltr
           ? EirenYuPalette.light
           : EirenYuPalette.dark;
