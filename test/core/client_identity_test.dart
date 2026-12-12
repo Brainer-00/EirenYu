@@ -56,9 +56,9 @@ void main() {
     final project = File(
       'ios/Runner.xcodeproj/project.pbxproj',
     ).readAsStringSync();
-    final runnerIds = RegExp(r'PRODUCT_BUNDLE_IDENTIFIER = "([^"]+)";')
+    final runnerIds = RegExp(r'PRODUCT_BUNDLE_IDENTIFIER = ("?)([^";]+)\1;')
         .allMatches(project)
-        .map((match) => match.group(1)!)
+        .map((match) => match.group(2)!)
         .where((id) => !id.endsWith('.RunnerTests'));
     expect(runnerIds, [bundleId, bundleId, bundleId]);
   });
