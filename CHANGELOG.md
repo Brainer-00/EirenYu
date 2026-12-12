@@ -4,7 +4,9 @@ This changelog covers EirenYu and the original MangaBaka iOS release.
 
 ## EirenYu 2.0.0
 
-Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhone and iPad. From finding your next favorite manga to organizing your library and exploring your reading habits, v2.0.0 brings a much more personal experience.
+Hey everyone! I know it's been a while, but here we are. v2.0.0 is finally here, and MangaBaka iOS has a new name: **EirenYu**.
+
+What started as a few improvements turned into a much bigger update than I originally planned. There are new ways to organize your library, a lot more to discover, more control over how the app looks, and even a dice button for when you can't decide what to read next. (Choosing something from your Plan to Read list is apparently too easy.)
 
 **Coming from MangaBaka iOS v1?** EirenYu installs as a separate app. Sign in with your existing MangaBaka account and check that your library is there before removing the old app. Local preferences, cached data and other local-only information do not transfer automatically.
 
@@ -112,7 +114,9 @@ Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhon
 
 Download **EirenYu-v2.0.0-unsigned.ipa** and its matching SHA-256 checksum from the GitHub release. Verify the checksum, then sign and install the IPA using your iOS sideloading tool.
 
-EirenYu is independent and open source, built for MangaBaka. AniList support is for importing, not two-way tracking. Thank you for trying the app and sharing your feedback.
+EirenYu is still an independent, open-source app built for MangaBaka. AniList support is for importing, not two-way tracking.
+
+Thanks for sticking around, trying the builds and sharing your feedback. I hope you enjoy this one. Now go read something!
 
 See the [v2.0.0 release notes](docs/releases/v2.0.0.md).
 
