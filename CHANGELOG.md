@@ -2,17 +2,58 @@
 
 This changelog covers EirenYu and the original MangaBaka iOS release.
 
-## EirenYu 2.0.0 (unreleased)
+## EirenYu 2.0.0
 
-EirenYu is an independent iPhone and iPad app for the [MangaBaka](https://mangabaka.org/) catalogue, library, and reading tracker.
+Meet **EirenYu** — a fresh identity for the independent MangaBaka app on iPhone and iPad. This is our biggest update since v1.0.0, with new ways to organize your library, discover what to read next, make the app your own, and look back on your reading journey.
 
-EirenYu installs alongside MangaBaka iOS v1 as a separate app. Sign in again with your MangaBaka account and check your library before removing v1. Local-only data and preferences do not transfer automatically.
+**Coming from MangaBaka iOS v1?** EirenYu installs as a separate app. Sign in with your existing MangaBaka account and check that your library is there before removing the old app. Local preferences, cached data and other local-only information do not transfer automatically.
 
-- Organize your library with collections and Stacks, edit progress and ratings, and review reading statistics.
-- Browse publisher pages, recommendations, and Mix. Filter the catalogue and try a surprise pick.
-- Choose light or dark appearance, accent presets, reduced motion, and alternate iOS icons.
-- Review and match imports from supported files or AniList, and export library data.
-- Use App Update to check releases and read release notes. Get IPA opens the selected release on GitHub.
+### ✨ Added
+
+- **My Lists & Collections** — organize your library into personal lists, manage memberships and find titles within collections.
+- **Stacks** — create and edit your own curated Stacks, discover public Stacks, save, follow and vote on others, and add selected titles to your library. Browse created, saved and followed Stacks separately.
+- **Publishers** — explore publishers from Home or the publisher directory, browse their catalogues, view information and statistics, and share publisher pages.
+- **Surprise Me 🎲** — roll the animated dice for a reading suggestion. Get personalized picks when available, see why a title was recommended, filter by format and hide unwanted picks.
+- **Profile & Activity** — a redesigned profile with Overview, Activity and Statistics tabs, an activity timeline with grouping and event filters, profile bio editing, banner framing and full-screen artwork previews.
+- **Reading statistics** — explore your chapters, volumes, completion rates, rereads, reading pace, activity heatmap, library growth, standout titles and favorite authors, artists, publishers, themes and tags. Compare your ratings with community scores using interactive charts.
+- **Appearance** — curated light and dark palettes, independent theme choices, custom accent colors, logo color controls and live previews. Crimson Moon is the signature default.
+- **Home Screen icons** — choose alternate iOS icons to match your favorite accent, with 32 compiled alternate icon options.
+- **Customizations** — choose Comfortable, Compact, Minimal List, Cover Only Grid or Compact Grid layouts, share or separate list settings, and select fanned-cover or Classic Stack cards.
+- **Library Transfer** — import AniList public or connected lists, MyAnimeList XML/XML.GZ, MangaUpdates JSON, ComicK CSV, custom CSV/JSON and pasted titles. Guided routes cover Kitsu and Anime-Planet conversion, Mihon title extraction and MangaBaka website backup/relink tools.
+- **Export your library** — preview and export MyAnimeList XML or portable JSON, choose lists and reading states, control private data, and save to Files or share.
+- **App Update** — check GitHub releases from Settings, read What's New and release history, or open the matching IPA release. Eligible updates are checked once on launch.
+
+### 🎨 Improved
+
+- **Home & discovery** — more personalized recommendations, rotating discovery categories, dedicated discovery pages, quick filters and more reliable recovery when a request fails.
+- **Browse & Mix** — cover-first discovery, a cleaner search experience and a redesigned Mix with a persistent seed picker, popularity influence, filters, sorting, pagination and a multicolor Mix DNA breakdown.
+- **Search & filters** — floating search across Home discovery, Browse, Library, My Lists and Stacks; consistent publication-year, chapter, volume and publisher filters; easier filter reset and scroll-to-top controls.
+- **Reading tracker** — an All Library filter, shared entry editor, chapter and volume progress, ratings, reading dates, rereads, priority, Markdown notes, reading links and privacy controls.
+- **Series details** — clearer ratings, alternate titles, cover selection, publisher relationships and consistent tracking actions across title cards and detail pages.
+- **Visual design** — refreshed EirenYu branding, custom SVG navigation artwork, synchronized startup animation, Eren pull-to-refresh and loading artwork, consistent colors, typography, spacing and status indicators.
+- **Interactions & accessibility** — smoother native-style navigation, swipeable sibling tabs, responsive sheets, keyboard dismissal, reduced-motion and haptic settings, and improved phone and tablet layouts.
+- **Import review** — provider-ID matching, field mapping, source-list mapping, duplicate and ambiguous-match handling, privacy options, bounded matching batches and clearer result reports. Existing entries are protected from unintended bulk replacement.
+- **Library sync & privacy** — account-scoped storage and synchronization, cursor-based updates, more reliable list refreshes, safer authorization and clearer offline states.
+- **Settings & information** — refreshed settings, content preferences, Forum and Updates presentation, privacy/legal information and localized interface text.
+
+### 🛠 Fixed
+
+- Fixed stale library and profile responses crossing account changes or replacing newer data.
+- Corrected reading-state transitions, chapter completion and progress reset behavior, including recovery after failed updates.
+- Improved Stack loading, sorting, editing, save/follow actions and bulk-add recovery.
+- Corrected publisher identity, cover layouts, rating colors, chart alignment and content-blur behavior.
+- Fixed repeated Surprise Me picks, search transitions, Mix sorting and paging, and overlapping navigation or loading elements.
+- Resolved startup animation, logo preference and alternate-icon switching issues.
+- Improved AniList authorization handling, import/export error reporting, cancellation and native Files/Share handoffs.
+- Tightened update eligibility, release URL validation, request limits and failure reporting, with cleaner iOS packaging and cross-platform test validation.
+
+### Installation
+
+Download **EirenYu-v2.0.0-unsigned.ipa** and its matching SHA-256 checksum from the GitHub release. Verify the checksum, then sign and install the IPA with your iOS sideloading tool.
+
+EirenYu is independent and open source, built for MangaBaka. AniList is supported for imports, not two-way tracking. Thank you for trying the app and sharing your feedback.
+
+See the [v2.0.0 release notes](docs/releases/v2.0.0.md).
 
 ## [1.0.0]
 
