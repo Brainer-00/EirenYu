@@ -1,6 +1,6 @@
 # Privacy Policy for EirenYu
 
-Last updated: December 12, 2026
+Last updated: December 13, 2026
 
 This policy explains the behavior of the EirenYu application in this repository.
 
@@ -23,7 +23,7 @@ EirenYu is a native/public client using Authorization Code with PKCE `S256`. Aft
 - `stack.read` and `stack.write` to read and manage Stacks; and
 - `offline_access` to obtain a refresh token so a session can continue without sign-in on every use.
 
-The implementation is described in [docs/OAUTH.md](docs/OAUTH.md).
+Profile editing may request the additional `profile.write` permission when needed. The implementation is described in [docs/OAUTH.md](docs/OAUTH.md).
 
 ## Local storage and iOS reinstall behavior
 
@@ -51,6 +51,10 @@ Logout does **not** currently claim to revoke OAuth tokens on MangaBaka's server
 Search, browse, profile, library, and identifier-lookup requests are sent to MangaBaka APIs. MangaBaka controls server-side processing of those requests. Review [MangaBaka's privacy policy](https://mangabaka.org/about/privacy) for its practices.
 
 Remote covers, avatars, provider marks, and similar media may be fetched directly from hosts referenced by MangaBaka data. Those hosts can receive ordinary network metadata such as the device's IP address, request headers, and request timing.
+
+## Profile editing and banners
+
+When you save changes to your MangaBaka profile, EirenYu sends your edited biography, links, and banner settings to MangaBaka. If you select a photo or file as a banner and save it, the selected image bytes are uploaded to MangaBaka. If you select catalogue artwork, EirenYu sends the selected artwork identifier and framing settings instead. These changes are made through the authorized MangaBaka profile API and are subject to MangaBaka's privacy and visibility controls. Use the profile editor or MangaBaka's own controls to change or remove a banner.
 
 ## Website icons from Google
 

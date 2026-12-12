@@ -2,11 +2,11 @@
 
 ## Supported versions
 
-The EirenYu 2.0.x release line receives security fixes after its first public release. MangaBaka iOS v1 remains available as a historical release.
+The EirenYu 2.0.x release line receives security fixes. MangaBaka iOS v1 remains available as a historical release.
 
 | Version | Supported |
 | --- | --- |
-| EirenYu 2.0.x | Supported once publicly released |
+| EirenYu 2.0.x | Supported |
 | MangaBaka iOS 1.0.x | Historical, unsupported |
 | Earlier builds | Unsupported |
 

@@ -8,11 +8,14 @@ EirenYu is an independent, open-source manga tracking app for iPhone and iPad, b
 
 ## What you can do
 
-- Browse manga, manhwa, manhua, light novels, and other formats in the MangaBaka catalogue. Explore recommendations, publisher pages, and discovery filters.
-- Track chapters and volumes, update reading statuses and ratings, and see your reading statistics. Organize entries in collections and build customizable Stacks.
+- Browse manga, manhwa, manhua, light novels, and other formats in the MangaBaka catalogue. Explore expanded Recommendations for You, publisher pages, and discovery filters. Roll the Surprise Me dice or build a Mix from favorite titles to find something new.
+- Track chapters and volumes, update reading statuses and ratings, and explore your activity and reading statistics. Organize your library with My Lists and create, save or follow Stacks.
+- Search known alternative titles, use quick filters, and press and hold supported covers for Library, progress, rating, Stack and sharing actions. Personal and community ratings use distinct star icons.
 - Choose light or dark appearance, accent presets, list layouts, and alternate Home Screen icons. EirenYu adapts to iPhone and iPad layouts.
-- Import AniList lists, MyAnimeList XML, MangaUpdates JSON, Comick CSV, or supported files and pasted titles. Review matches before saving. MangaBaka backup restore opens the service’s website.
+- Import AniList lists, MyAnimeList XML, MangaUpdates JSON, ComicK CSV, or supported files and pasted titles. Review matches before saving. MangaBaka backup restore opens the service’s website.
 - Export portable JSON or MyAnimeList XML to Files or Share. Set content preferences for what appears in the app and review data controls in **Settings → Privacy & Legal**.
+
+See the [v2.0.0 release notes](https://github.com/Brainer-00/EirenYu/releases/tag/v2.0.0) for the full list of changes.
 
 ## Install on iPhone or iPad
 
