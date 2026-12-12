@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/theme/app_typography.dart';
-import 'package:mangabaka_app/core/utils/external_url_launcher.dart';
-import 'package:mangabaka_app/core/utils/widget_utils.dart';
-import 'package:mangabaka_app/core/widgets/app_snack_bar.dart';
-import 'package:mangabaka_app/desktop/desktop_layout.dart';
-import 'package:mangabaka_app/desktop/widgets/desktop_surfaces.dart';
-import 'package:mangabaka_app/features/profile/widgets/settings/settings_components.dart';
+import 'package:eirenyu/core/constants/app_constants.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/utils/external_url_launcher.dart';
+import 'package:eirenyu/core/utils/widget_utils.dart';
+import 'package:eirenyu/core/widgets/app_snack_bar.dart';
+import 'package:eirenyu/features/profile/widgets/settings/settings_components.dart';
 
-/// Privacy disclosures and legal resources for this independent client.
+/// About, privacy disclosures, and legal resources for EirenYu.
 ///
 /// The content has no authentication dependency and is shared by the phone,
-/// landscape-dialog, and desktop settings presentations.
+/// and landscape Settings presentations.
 class PrivacyLegalScreen extends StatelessWidget {
   const PrivacyLegalScreen({super.key});
 
@@ -21,7 +20,7 @@ class PrivacyLegalScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = LocalizationService();
     return Scaffold(
-      backgroundColor: AppConstants.primaryBackground,
+      backgroundColor: context.colors.background,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -30,7 +29,7 @@ class PrivacyLegalScreen extends StatelessWidget {
         title: Text(
           l10n.translate('privacy_and_legal').toUpperCase(),
           style: AppTypography.display(
-            color: AppConstants.textColor,
+            color: context.colors.text,
             fontSize: 20,
           ),
         ),
@@ -140,10 +139,7 @@ class PrivacyLegalContent extends StatelessWidget {
       children: [
         _PrivacySummary(l10n: l10n),
         const SizedBox(height: 24),
-        if (DesktopLayout.isActive(context))
-          _DesktopLegalActions(l10n: l10n, actions: actions)
-        else
-          _MobileLegalActions(l10n: l10n, actions: actions),
+        _MobileLegalActions(l10n: l10n, actions: actions),
       ],
     );
   }
@@ -184,7 +180,10 @@ class _PrivacySummary extends StatelessWidget {
             children: [
               Icon(
                 Icons.shield_outlined,
-                color: AppConstants.accentColor,
+                color: context.colors.accentOn(
+                  context.colors.surface,
+                  minimum: 3,
+                ),
                 size: 22,
               ),
               const SizedBox(width: 12),
@@ -192,7 +191,7 @@ class _PrivacySummary extends StatelessWidget {
                 child: Text(
                   l10n.translate('privacy_summary_title').toUpperCase(),
                   style: AppTypography.display(
-                    color: AppConstants.textColor,
+                    color: context.colors.text,
                     fontSize: 16,
                   ),
                 ),
@@ -203,7 +202,7 @@ class _PrivacySummary extends StatelessWidget {
           Text(
             l10n.translate('privacy_summary_intro'),
             style: AppTypography.sans(
-              color: AppConstants.textColor,
+              color: context.colors.text,
               fontSize: 14,
               height: 1.45,
             ),
@@ -226,13 +225,6 @@ class _PrivacySummary extends StatelessWidget {
       ),
     );
 
-    if (DesktopLayout.isActive(context)) {
-      return DesktopCard(
-        showBorder: false,
-        padding: EdgeInsets.zero,
-        child: summary,
-      );
-    }
     return SettingsGroup(children: [summary]);
   }
 }
@@ -252,7 +244,11 @@ class _SummaryPoint extends StatelessWidget {
           child: Icon(
             Icons.check_circle_outline,
             size: 17,
-            color: AppConstants.textMutedColor,
+            color: MbPalette.ensureContrast(
+              context.colors.textMuted,
+              context.colors.surface,
+              minimum: 3,
+            ),
           ),
         ),
         const SizedBox(width: 10),
@@ -260,7 +256,11 @@ class _SummaryPoint extends StatelessWidget {
           child: Text(
             text,
             style: AppTypography.sans(
-              color: AppConstants.textMutedColor,
+              color: MbPalette.ensureContrast(
+                context.colors.textMuted,
+                context.colors.surface,
+                minimum: 4.5,
+              ),
               fontSize: 13,
               height: 1.4,
             ),
@@ -283,15 +283,15 @@ class _MobileLegalActions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsSectionHeader(title: l10n.translate('project_documents')),
-        _group(actions.take(5).toList()),
+        _group(context, actions.take(5).toList()),
         const SizedBox(height: 20),
         SettingsSectionHeader(title: l10n.translate('service_policies')),
-        _group(actions.skip(5).toList()),
+        _group(context, actions.skip(5).toList()),
       ],
     );
   }
 
-  Widget _group(List<_LegalAction> items) {
+  Widget _group(BuildContext context, List<_LegalAction> items) {
     return SettingsGroup(
       children: [
         for (var index = 0; index < items.length; index++) ...[
@@ -308,7 +308,11 @@ class _MobileLegalActions extends StatelessWidget {
                 items[index].external
                     ? Icons.open_in_new
                     : Icons.chevron_right_rounded,
-                color: AppConstants.textMutedColor,
+                color: MbPalette.ensureContrast(
+                  context.colors.textMuted,
+                  context.colors.surface,
+                  minimum: 3,
+                ),
                 size: 18,
               ),
               isFirst: index == 0,
@@ -317,113 +321,6 @@ class _MobileLegalActions extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _DesktopLegalActions extends StatelessWidget {
-  final LocalizationService l10n;
-  final List<_LegalAction> actions;
-
-  const _DesktopLegalActions({required this.l10n, required this.actions});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DesktopSectionTitle(title: l10n.translate('project_documents')),
-        _card(actions.take(5).toList()),
-        const SizedBox(height: 24),
-        DesktopSectionTitle(title: l10n.translate('service_policies')),
-        _card(actions.skip(5).toList()),
-      ],
-    );
-  }
-
-  Widget _card(List<_LegalAction> items) {
-    return DesktopCard(
-      showBorder: false,
-      child: Column(
-        children: [
-          for (var index = 0; index < items.length; index++) ...[
-            if (index > 0) const Divider(height: 24),
-            DesktopSettingRow(
-              icon: items[index].icon,
-              title: l10n.translate(items[index].titleKey),
-              subtitle: l10n.translate(items[index].subtitleKey),
-              control: _KeyboardAccessibleDesktopAction(
-                label: l10n.translate(items[index].external ? 'open' : 'view'),
-                icon: items[index].external
-                    ? Icons.open_in_new_rounded
-                    : Icons.arrow_forward_rounded,
-                onPressed: items[index].onTap,
-                link: items[index].external,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _KeyboardAccessibleDesktopAction extends StatefulWidget {
-  final String label;
-  final IconData icon;
-  final VoidCallback onPressed;
-  final bool link;
-
-  const _KeyboardAccessibleDesktopAction({
-    required this.label,
-    required this.icon,
-    required this.onPressed,
-    required this.link,
-  });
-
-  @override
-  State<_KeyboardAccessibleDesktopAction> createState() =>
-      _KeyboardAccessibleDesktopActionState();
-}
-
-class _KeyboardAccessibleDesktopActionState
-    extends State<_KeyboardAccessibleDesktopAction> {
-  bool _focused = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return FocusableActionDetector(
-      onShowFocusHighlight: (focused) => setState(() => _focused = focused),
-      shortcuts: const <ShortcutActivator, Intent>{
-        SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-        SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-      },
-      actions: <Type, Action<Intent>>{
-        ActivateIntent: CallbackAction<ActivateIntent>(
-          onInvoke: (_) {
-            widget.onPressed();
-            return null;
-          },
-        ),
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppConstants.pillRadius),
-          border: _focused
-              ? Border.all(color: AppConstants.accentColor, width: 2)
-              : null,
-        ),
-        child: Semantics(
-          button: true,
-          link: widget.link,
-          child: DesktopPillButton(
-            label: widget.label,
-            icon: widget.icon,
-            onPressed: widget.onPressed,
-          ),
-        ),
-      ),
     );
   }
 }

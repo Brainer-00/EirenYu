@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/theme/app_typography.dart';
-import 'package:mangabaka_app/core/widgets/design/mb_cover.dart';
-import 'package:mangabaka_app/features/series/models/series.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/widgets/design/mb_cover.dart';
+import 'package:eirenyu/features/series/models/series.dart';
 
 /// One seed in the Mix seed row: cover thumbnail, title, and a remove button.
 ///
@@ -10,13 +12,13 @@ import 'package:mangabaka_app/features/series/models/series.dart';
 /// it, so a mis-tap costs a navigation rather than losing a seed.
 class MixSeedChip extends StatelessWidget {
   final Series seed;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final VoidCallback onRemove;
 
   const MixSeedChip({
     super.key,
     required this.seed,
-    required this.onTap,
+    this.onTap,
     required this.onRemove,
   });
 
@@ -25,13 +27,13 @@ class MixSeedChip extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8, bottom: 4),
       child: Material(
-        color: AppConstants.secondaryBackground,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+            padding: const EdgeInsets.all(4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -45,7 +47,7 @@ class MixSeedChip extends StatelessWidget {
                   child: Text(
                     seed.title,
                     style: AppTypography.sans(
-                      color: AppConstants.textColor,
+                      color: context.colors.text,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -88,10 +90,13 @@ class _Thumbnail extends StatelessWidget {
               contentRating: contentRating,
             )
           : Container(
-              color: AppConstants.tertiaryBackground,
+              color: context.colors.surfaceRaised,
               child: Icon(
                 Icons.book_rounded,
-                color: AppConstants.accentColor,
+                color: context.colors.accentOn(
+                  context.colors.surfaceRaised,
+                  minimum: 3.0,
+                ),
                 size: 18,
               ),
             ),
@@ -106,18 +111,23 @@ class _RemoveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
+    return IconButton(
+      onPressed: onTap,
+      tooltip: LocalizationService().translate('mix_remove_seed'),
+      icon: Container(
         width: 20,
         height: 20,
         decoration: BoxDecoration(
-          color: AppConstants.tertiaryBackground,
+          color: context.colors.surfaceRaised,
           shape: BoxShape.circle,
         ),
         child: Icon(
           Icons.close_rounded,
-          color: AppConstants.textMutedColor,
+          color: MbPalette.ensureContrast(
+            context.colors.textMuted,
+            context.colors.surfaceRaised,
+            minimum: 3.0,
+          ),
           size: 13,
         ),
       ),

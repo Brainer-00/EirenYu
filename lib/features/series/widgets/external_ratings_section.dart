@@ -1,10 +1,13 @@
-import 'package:mangabaka_app/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/features/series/models/series.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/utils/widget_utils.dart';
-import 'package:mangabaka_app/core/utils/external_url_launcher.dart';
+import 'package:eirenyu/core/widgets/design/rating_star.dart';
+import 'package:eirenyu/core/widgets/design/mangabaka_mark.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/features/series/models/series.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/utils/widget_utils.dart';
+import 'package:eirenyu/core/utils/external_url_launcher.dart';
 
 class ExternalRatingsSection extends StatelessWidget {
   final Series series;
@@ -13,20 +16,23 @@ class ExternalRatingsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sources = series.source;
-    if (sources == null || sources.isEmpty) return const SizedBox.shrink();
-
     final ratingSources =
-        sources.entries
-            .where((e) => e.value['rating_normalized'] != null)
+        (series.source ?? const <String, dynamic>{}).entries
+            .where(
+              (entry) =>
+                  entry.key.isNotEmpty &&
+                  entry.value is Map &&
+                  entry.value['rating_normalized'] is num,
+            )
             .toList()
-          ..sort((a, b) {
-            final rA = (a.value['rating_normalized'] as num).toDouble();
-            final rB = (b.value['rating_normalized'] as num).toDouble();
-            return rB.compareTo(rA);
-          });
-
-    if (ratingSources.isEmpty) return const SizedBox.shrink();
+          ..sort(
+            (a, b) => (b.value['rating_normalized'] as num).compareTo(
+              a.value['rating_normalized'] as num,
+            ),
+          );
+    if (ratingSources.isEmpty && series.communityRating == null) {
+      return const SizedBox.shrink();
+    }
 
     return Padding(
       padding: const EdgeInsets.only(left: 8, bottom: 20),
@@ -45,67 +51,57 @@ class ExternalRatingsSection extends StatelessWidget {
   ) {
     final items = <Widget>[];
     final l10n = LocalizationService();
+    final colors = context.colors;
+    final muted = MbPalette.ensureContrast(
+      colors.textMuted,
+      colors.background,
+      minimum: 4.5,
+    );
 
-    // Add Combined Average first if available
-    final avg = series.combinedAverage;
-    if (avg != null) {
+    final aggregate = series.communityRating;
+    if (aggregate != null) {
+      final uri = series.canonicalWebsiteUri;
       items.add(
-        WidgetUtils.tooltip(
-          message: l10n.translate('combined_average'),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.stars_rounded,
-                size: 18,
-                color: AppConstants.starColor,
+        Tooltip(
+          message: l10n.translate('mangabaka_community_rating'),
+          child: InkWell(
+            onTap: uri == null
+                ? null
+                : () => ExternalUrlLauncher.launchUri(
+                    uri,
+                    allowedHosts: const {'mangabaka.org', 'www.mangabaka.org'},
+                  ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [
+                  const MangaBakaMark(size: 18),
+                  Text(aggregate.toStringAsFixed(1)),
+                  if (uri != null) const Icon(Icons.open_in_new, size: 14),
+                ],
               ),
-              const SizedBox(width: 8),
-              Text(
-                avg.toStringAsFixed(1),
-                style: AppTypography.sans(
-                  color: AppConstants.textColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       );
-
-      if (sources.isNotEmpty) {
-        items.add(
-          Text(
-            '•',
-            style: AppTypography.sans(
-              color: AppConstants.textMutedColor.withValues(alpha: 0.5),
-              fontSize: 16,
-            ),
-          ),
-        );
-      }
     }
 
     for (int i = 0; i < sources.length; i++) {
       final entry = sources[i];
-      items.add(_buildRatingItem(entry.key, entry.value));
+      items.add(_buildRatingItem(context, entry.key, entry.value));
       if (i < sources.length - 1) {
         items.add(
-          Text(
-            '•',
-            style: AppTypography.sans(
-              color: AppConstants.textMutedColor.withValues(alpha: 0.5),
-              fontSize: 16,
-            ),
-          ),
+          Text('•', style: AppTypography.sans(color: muted, fontSize: 16)),
         );
       }
     }
     return items;
   }
 
-  Widget _buildRatingItem(String key, dynamic data) {
+  Widget _buildRatingItem(BuildContext context, String key, dynamic data) {
+    final colors = context.colors;
     final rating = data['rating_normalized'];
     final url = _getUrl(key, data);
     final domain = _getDomain(key);
@@ -123,6 +119,7 @@ class ExternalRatingsSection extends StatelessWidget {
           .translate('open_link')
           .replaceAll('{name}', displayName),
       child: InkWell(
+        hoverColor: colors.accent.withValues(alpha: 0.08),
         onTap: uri == null
             ? null
             : () => ExternalUrlLauncher.launchUri(
@@ -141,7 +138,7 @@ class ExternalRatingsSection extends StatelessWidget {
               Text(
                 rating.toString(),
                 style: AppTypography.sans(
-                  color: AppConstants.textColor,
+                  color: colors.text,
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
@@ -243,9 +240,10 @@ class ExternalRatingsSection extends StatelessWidget {
 
   Widget _getFavicon(String key) {
     final domain = _getDomain(key);
+    const star = RatingStar(size: 16);
 
     if (domain.isEmpty) {
-      return Icon(Icons.star_rounded, size: 16, color: AppConstants.starColor);
+      return star;
     }
 
     return ClipRRect(
@@ -254,11 +252,7 @@ class ExternalRatingsSection extends StatelessWidget {
         url: 'https://www.google.com/s2/favicons?sz=64&domain=$domain',
         width: 18,
         height: 18,
-        errorWidget: Icon(
-          Icons.star_rounded,
-          size: 16,
-          color: AppConstants.starColor,
-        ),
+        errorWidget: star,
       ),
     );
   }

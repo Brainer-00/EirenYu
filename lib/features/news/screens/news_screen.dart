@@ -1,17 +1,21 @@
+import 'package:eirenyu/shared/widgets/scroll_to_top_action.dart';
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/motion/app_motion.dart';
-import 'package:mangabaka_app/features/news/models/news.dart';
-import 'package:mangabaka_app/shared/widgets/app_shortcuts.dart';
-import 'package:mangabaka_app/features/news/services/news_service.dart';
-import 'package:mangabaka_app/features/news/widgets/news_list_item.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/theme/app_typography.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/utils/widget_utils.dart';
-import 'package:mangabaka_app/core/di/service_locator.dart';
-import 'package:mangabaka_app/core/logging/logging_service.dart';
-import 'package:mangabaka_app/core/settings/settings_manager.dart';
-import 'package:mangabaka_app/features/profile/screens/settings_screen.dart';
+import 'package:eirenyu/core/motion/app_motion.dart';
+import 'package:eirenyu/features/news/models/news.dart';
+import 'package:eirenyu/shared/widgets/app_shortcuts.dart';
+import 'package:eirenyu/features/news/services/news_service.dart';
+import 'package:eirenyu/features/news/widgets/news_list_item.dart';
+import 'package:eirenyu/core/constants/app_constants.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/utils/widget_utils.dart';
+import 'package:eirenyu/core/di/service_locator.dart';
+import 'package:eirenyu/core/logging/logging_service.dart';
+import 'package:eirenyu/core/settings/settings_manager.dart';
+import 'package:eirenyu/features/profile/screens/settings_screen.dart';
+import 'package:eirenyu/core/widgets/mb_pull_to_refresh.dart';
 
 class NewsScreen extends StatefulWidget {
   const NewsScreen({super.key});
@@ -30,7 +34,6 @@ class _NewsScreenState extends State<NewsScreen> {
   bool _isBackgroundRefresh = false;
   int _currentPage = 1;
   String? _error;
-  bool _showBackToTop = false;
 
   @override
   void initState() {
@@ -58,13 +61,17 @@ class _NewsScreenState extends State<NewsScreen> {
       _logger.info('Loaded ${cachedNews.length} news items from cache');
       setState(() {
         _newsList.addAll(cachedNews);
-        _currentPage = 2; // advance so an immediate scroll doesn't re-fetch page 1
+        _currentPage =
+            2; // advance so an immediate scroll doesn't re-fetch page 1
       });
     }
     _fetchNews(initial: true, isBackground: cachedNews.isNotEmpty);
   }
 
-  Future<void> _fetchNews({bool initial = false, bool isBackground = false}) async {
+  Future<void> _fetchNews({
+    bool initial = false,
+    bool isBackground = false,
+  }) async {
     if (_isLoading || _isBackgroundRefresh) return;
 
     _logger.info(
@@ -87,7 +94,9 @@ class _NewsScreenState extends State<NewsScreen> {
       );
       if (!mounted) return;
 
-      _logger.info('Received ${newNews.length} news items for page $pageToFetch');
+      _logger.info(
+        'Received ${newNews.length} news items for page $pageToFetch',
+      );
 
       setState(() {
         if (initial) {
@@ -115,19 +124,7 @@ class _NewsScreenState extends State<NewsScreen> {
 
   Future<void> _onRefresh() async {
     _logger.info('User triggered manual refresh for news');
-    // Do NOT set _isLoading = true here — _fetchNews guards against concurrent
-    // fetches by checking _isLoading, so pre-setting it would cause the fetch
-    // to return immediately and silently skip the refresh.
-    setState(() {
-      _currentPage = 1;
-      _hasMore = true;
-    });
-
-    // Keep the RefreshIndicator visible for at least 800 ms for visual feedback.
-    await Future.wait([
-      _fetchNews(initial: true),
-      Future.delayed(const Duration(milliseconds: 800)),
-    ]);
+    await _fetchNews(initial: true, isBackground: _newsList.isNotEmpty);
   }
 
   // -------------------------------------------------------------------------
@@ -136,22 +133,18 @@ class _NewsScreenState extends State<NewsScreen> {
 
   void _onScroll() {
     _checkPaginationTrigger();
-    _checkBackToTopVisibility();
   }
 
   void _checkPaginationTrigger() {
-    final nearBottom = _scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - AppConstants.scrollThresholdPx;
+    final nearBottom =
+        _scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent -
+            AppConstants.scrollThresholdPx;
     if (nearBottom && _hasMore && !_isLoading) {
-      _logger.fine('Scroll reached bottom, fetching more news (page $_currentPage)');
+      _logger.fine(
+        'Scroll reached bottom, fetching more news (page $_currentPage)',
+      );
       _fetchNews(initial: false);
-    }
-  }
-
-  void _checkBackToTopVisibility() {
-    final shouldShow = _scrollController.offset > 500;
-    if (shouldShow != _showBackToTop) {
-      setState(() => _showBackToTop = shouldShow);
     }
   }
 
@@ -162,10 +155,7 @@ class _NewsScreenState extends State<NewsScreen> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([
-        LocalizationService(),
-                SettingsManager(),
-      ]),
+      listenable: Listenable.merge([LocalizationService(), SettingsManager()]),
       builder: (context, _) {
         final l10n = LocalizationService();
         final settings = SettingsManager();
@@ -174,15 +164,19 @@ class _NewsScreenState extends State<NewsScreen> {
             MediaQuery.of(context).orientation == Orientation.landscape;
 
         // 2-column grid only makes sense in landscape on wider screens.
-        final isGrid = settings.newsListColumns > 1 && screenWidth > 400 && isLandscape;
+        final isGrid =
+            settings.newsListColumns > 1 && screenWidth > 400 && isLandscape;
 
         return Scaffold(
-          backgroundColor: AppConstants.primaryBackground,
+          backgroundColor: context.colors.background,
           appBar: _buildAppBar(l10n, settings, screenWidth, isLandscape),
           body: Actions(
             actions: <Type, Action<Intent>>{
               RefreshIntent: CallbackAction<RefreshIntent>(
-                onInvoke: (_) { _onRefresh(); return null; },
+                onInvoke: (_) {
+                  _onRefresh();
+                  return null;
+                },
               ),
             },
             child: WidgetUtils.responsiveConstraint(
@@ -190,7 +184,6 @@ class _NewsScreenState extends State<NewsScreen> {
               maxWidth: isGrid ? double.infinity : 800,
             ),
           ),
-          floatingActionButton: _buildBackToTopFab(l10n),
         );
       },
     );
@@ -206,10 +199,7 @@ class _NewsScreenState extends State<NewsScreen> {
       centerTitle: true,
       title: Text(
         l10n.translate('news').toUpperCase(),
-        style: AppTypography.display(
-          color: AppConstants.textColor,
-          fontSize: 20,
-        ),
+        style: AppTypography.display(color: context.colors.text, fontSize: 20),
       ),
       actions: [
         if (isLandscape)
@@ -220,10 +210,12 @@ class _NewsScreenState extends State<NewsScreen> {
                 settings.newsListColumns == 2
                     ? Icons.view_agenda_outlined
                     : Icons.grid_view_rounded,
-                color: AppConstants.textColor,
+                color: context.colors.text,
               ),
               onPressed: () {
-                settings.setNewsListColumns(settings.newsListColumns == 1 ? 2 : 1);
+                settings.setNewsListColumns(
+                  settings.newsListColumns == 1 ? 2 : 1,
+                );
               },
             ),
           ),
@@ -243,14 +235,25 @@ class _NewsScreenState extends State<NewsScreen> {
           _error != null
               ? '${l10n.translate('failed_to_load')}: $_error'
               : l10n.translate('no_results'),
-          style: AppTypography.sans(color: AppConstants.textMutedColor),
+          style: AppTypography.sans(
+            color: _error != null
+                ? MbPalette.ensureContrast(
+                    context.colors.error,
+                    context.colors.background,
+                    minimum: 4.5,
+                  )
+                : context.colors.textMuted,
+          ),
         ),
       );
     }
 
-    return RefreshIndicator(
-      onRefresh: _onRefresh,
-      child: isGrid ? _buildGridView() : _buildListView(),
+    return ScrollToTopViewport(
+      controller: _scrollController,
+      child: MbPullToRefresh(
+        onRefresh: _onRefresh,
+        child: isGrid ? _buildGridView() : _buildListView(),
+      ),
     );
   }
 
@@ -259,7 +262,12 @@ class _NewsScreenState extends State<NewsScreen> {
     return SingleChildScrollView(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+      padding: const EdgeInsets.fromLTRB(
+        12,
+        8,
+        12,
+        ScrollToTopViewport.clearance,
+      ),
       child: Column(
         children: [
           Row(
@@ -292,9 +300,16 @@ class _NewsScreenState extends State<NewsScreen> {
             ],
           ),
           if (_isLoading)
-            const Padding(
-              padding: EdgeInsets.all(24.0),
-              child: Center(child: CircularProgressIndicator()),
+            Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Center(
+                child: CircularProgressIndicator(
+                  color: context.colors.accentOn(
+                    context.colors.background,
+                    minimum: 3,
+                  ),
+                ),
+              ),
             ),
         ],
       ),
@@ -305,13 +320,19 @@ class _NewsScreenState extends State<NewsScreen> {
     return ListView.builder(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.only(bottom: ScrollToTopViewport.clearance),
       itemCount: _newsList.length + (_isLoading ? 1 : 0),
       itemBuilder: (context, index) {
         if (index == _newsList.length) {
-          return const Center(
+          return Center(
             child: Padding(
-              padding: EdgeInsets.all(16.0),
-              child: CircularProgressIndicator(),
+              padding: const EdgeInsets.all(16.0),
+              child: CircularProgressIndicator(
+                color: context.colors.accentOn(
+                  context.colors.background,
+                  minimum: 3,
+                ),
+              ),
             ),
           );
         }
@@ -323,24 +344,6 @@ class _NewsScreenState extends State<NewsScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget? _buildBackToTopFab(LocalizationService l10n) {
-    if (!_showBackToTop) return null;
-    return WidgetUtils.tooltip(
-      message: l10n.translate('back_to_top'),
-      child: FloatingActionButton(
-        onPressed: () {
-          _scrollController.animateTo(
-            0,
-            duration: AppConstants.mediumAnimationDuration,
-            curve: Curves.easeInOut,
-          );
-        },
-        backgroundColor: AppConstants.accentColor,
-        child: Icon(Icons.arrow_upward, color: AppConstants.primaryBackground),
-      ),
     );
   }
 }

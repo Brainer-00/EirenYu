@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/settings/settings_manager.dart';
+import 'package:eirenyu/core/settings/settings_manager.dart';
+
+enum DiscoveryStackStyle { fanned, classic }
 
 enum AppListStyle {
   comfortable,
-  compact,
+  compact, // Legacy persisted index. Migrate to Comfortable.
   minimalList,
   coverOnlyGrid,
   compactGrid,
 }
 
 extension AppListStyleExtension on AppListStyle {
-  bool get isGrid => this == AppListStyle.coverOnlyGrid || 
-                     this == AppListStyle.compactGrid;
+  bool get isGrid =>
+      this == AppListStyle.coverOnlyGrid || this == AppListStyle.compactGrid;
 
   double get childAspectRatio {
     if (this == AppListStyle.compactGrid) {
@@ -22,10 +24,18 @@ extension AppListStyleExtension on AppListStyle {
     return 0.65;
   }
 
-  AppListStyle get next {
-    final nextIndex = (index + 1) % AppListStyle.values.length;
-    return AppListStyle.values[nextIndex];
-  }
+  static const selectable = [
+    AppListStyle.comfortable,
+    AppListStyle.minimalList,
+    AppListStyle.coverOnlyGrid,
+    AppListStyle.compactGrid,
+  ];
+
+  AppListStyle get current =>
+      this == AppListStyle.compact ? AppListStyle.comfortable : this;
+
+  AppListStyle get next =>
+      selectable[(selectable.indexOf(current) + 1) % selectable.length];
 
   IconData get icon {
     switch (this) {
@@ -42,6 +52,8 @@ extension AppListStyleExtension on AppListStyle {
     }
   }
 }
+
+enum AppThemeMode { system, light, dark }
 
 enum AppStartPage { home, library, browse, news, profile }
 

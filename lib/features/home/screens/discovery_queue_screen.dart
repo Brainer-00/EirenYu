@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/settings/settings_manager.dart';
-import 'package:mangabaka_app/core/theme/app_typography.dart';
-import 'package:mangabaka_app/core/utils/widget_utils.dart';
-import 'package:mangabaka_app/core/widgets/design/mb_cover.dart';
-import 'package:mangabaka_app/core/widgets/design/mb_rating_stars.dart';
-import 'package:mangabaka_app/core/widgets/design/mb_screen_header.dart';
-import 'package:mangabaka_app/desktop/desktop_layout.dart';
-import 'package:mangabaka_app/desktop/widgets/desktop_surfaces.dart';
-import 'package:mangabaka_app/features/home/controllers/discovery_queue_controller.dart';
-import 'package:mangabaka_app/features/series/models/series.dart';
-import 'package:mangabaka_app/features/series/screens/series_detail_screen.dart';
-import 'package:mangabaka_app/shared/transitions/app_transitions.dart';
-import 'package:mangabaka_app/core/widgets/app_snack_bar.dart';
+import 'package:eirenyu/core/constants/app_constants.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/settings/settings_manager.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/utils/widget_utils.dart';
+import 'package:eirenyu/core/widgets/design/mb_cover.dart';
+import 'package:eirenyu/features/series/widgets/title_card_metadata.dart';
+import 'package:eirenyu/core/widgets/design/mb_screen_header.dart';
+import 'package:eirenyu/features/home/controllers/discovery_queue_controller.dart';
+import 'package:eirenyu/features/series/models/series.dart';
+import 'package:eirenyu/features/series/screens/series_detail_screen.dart';
+import 'package:eirenyu/shared/transitions/app_transitions.dart';
+import 'package:eirenyu/core/widgets/app_snack_bar.dart';
 
 /// Interactive Discovery Queue screen.
 ///
@@ -63,9 +63,9 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
   }
 
   void _openSeriesDetail(Series series) {
-    Navigator.of(
-      context,
-    ).push(AppTransitions.slideRight(SeriesDetailScreen(series: series)));
+    Navigator.of(context).push(
+      AppTransitions.hierarchy(context, SeriesDetailScreen(series: series)),
+    );
   }
 
   Future<void> _addWithState(String state) async {
@@ -88,8 +88,6 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDesktop = DesktopLayout.isActive(context);
-
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.space): () {
@@ -106,16 +104,14 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
       child: Focus(
         autofocus: true,
         child: Scaffold(
-          backgroundColor: AppConstants.primaryBackground,
-          appBar: isDesktop
-              ? null
-              : mbScreenAppBar(
-                  title: LocalizationService().translate('discovery_queue'),
-                ),
+          backgroundColor: context.colors.background,
+          appBar: mbScreenAppBar(
+            title: LocalizationService().translate('discovery_queue'),
+          ),
           body: SafeArea(
             child: ListenableBuilder(
               listenable: _controller,
-              builder: (context, _) => _buildBody(context, isDesktop),
+              builder: (context, _) => _buildBody(context),
             ),
           ),
         ),
@@ -123,44 +119,44 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
     );
   }
 
-  Widget _buildBody(BuildContext context, bool isDesktop) {
+  Widget _buildBody(BuildContext context) {
     final l10n = LocalizationService();
 
     if (_controller.isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppConstants.accentColor),
+      return Center(
+        child: CircularProgressIndicator(
+          color: context.colors.accentOn(context.colors.background, minimum: 3),
+        ),
       );
     }
 
     if (!_controller.isReady) {
-      return _buildNotReadyState(l10n, isDesktop);
+      return _buildNotReadyState(l10n);
     }
 
     if (_controller.errorMessage != null && _controller.queue.isEmpty) {
-      return _buildErrorState(l10n, isDesktop);
+      return _buildErrorState(l10n);
     }
 
     if (_controller.queue.isEmpty) {
-      return _buildEmptyState(l10n, isDesktop);
+      return _buildEmptyState(l10n);
     }
 
     if (_controller.isCompleted) {
-      return _buildCompletedState(l10n, isDesktop);
+      return _buildCompletedState(l10n);
     }
 
     final series = _controller.currentSeries;
     if (series == null) {
-      return _buildEmptyState(l10n, isDesktop);
+      return _buildEmptyState(l10n);
     }
 
-    return isDesktop
-        ? _buildDesktopView(context, series, l10n)
-        : _buildMobileView(context, series, l10n);
+    return _buildMobileView(context, series, l10n);
   }
 
   // ─── States ───────────────────────────────────────────────────────────────
 
-  Widget _buildNotReadyState(LocalizationService l10n, bool isDesktop) {
+  Widget _buildNotReadyState(LocalizationService l10n) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -169,16 +165,19 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.auto_awesome_outlined,
                 size: 64,
-                color: AppConstants.accentColor,
+                color: context.colors.accentOn(
+                  context.colors.background,
+                  minimum: 3,
+                ),
               ),
               const SizedBox(height: 20),
               Text(
                 l10n.translate('discovery_queue').toUpperCase(),
                 style: AppTypography.display(
-                  color: AppConstants.textColor,
+                  color: context.colors.text,
                   fontSize: 22,
                 ),
                 textAlign: TextAlign.center,
@@ -187,7 +186,11 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
               Text(
                 l10n.translate('discovery_queue_not_ready'),
                 style: AppTypography.sans(
-                  color: AppConstants.textMutedColor,
+                  color: MbPalette.ensureContrast(
+                    context.colors.textMuted,
+                    context.colors.background,
+                    minimum: 4.5,
+                  ),
                   fontSize: 14,
                   height: 1.5,
                 ),
@@ -205,7 +208,7 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
     );
   }
 
-  Widget _buildEmptyState(LocalizationService l10n, bool isDesktop) {
+  Widget _buildEmptyState(LocalizationService l10n) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -214,16 +217,24 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.explore_off_outlined,
                 size: 64,
-                color: AppConstants.textMutedColor,
+                color: MbPalette.ensureContrast(
+                  context.colors.textMuted,
+                  context.colors.background,
+                  minimum: 3,
+                ),
               ),
               const SizedBox(height: 20),
               Text(
                 l10n.translate('discovery_queue_empty'),
                 style: AppTypography.sans(
-                  color: AppConstants.textMutedColor,
+                  color: MbPalette.ensureContrast(
+                    context.colors.textMuted,
+                    context.colors.background,
+                    minimum: 4.5,
+                  ),
                   fontSize: 14,
                   height: 1.5,
                 ),
@@ -242,7 +253,7 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
     );
   }
 
-  Widget _buildErrorState(LocalizationService l10n, bool isDesktop) {
+  Widget _buildErrorState(LocalizationService l10n) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -251,16 +262,24 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline_rounded,
                 size: 64,
-                color: AppConstants.errorColor,
+                color: MbPalette.ensureContrast(
+                  context.colors.error,
+                  context.colors.background,
+                  minimum: 3,
+                ),
               ),
               const SizedBox(height: 20),
               Text(
                 _controller.errorMessage ?? l10n.translate('error_loading'),
                 style: AppTypography.sans(
-                  color: AppConstants.textMutedColor,
+                  color: MbPalette.ensureContrast(
+                    context.colors.textMuted,
+                    context.colors.background,
+                    minimum: 4.5,
+                  ),
                   fontSize: 14,
                 ),
                 textAlign: TextAlign.center,
@@ -278,7 +297,7 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
     );
   }
 
-  Widget _buildCompletedState(LocalizationService l10n, bool isDesktop) {
+  Widget _buildCompletedState(LocalizationService l10n) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -292,19 +311,25 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
                 height: 80,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppConstants.accentColor.withValues(alpha: 0.15),
+                  color: context.colors.accent.withValues(alpha: 0.15),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.check_circle_outline_rounded,
                   size: 48,
-                  color: AppConstants.accentColor,
+                  color: context.colors.accentOn(
+                    Color.alphaBlend(
+                      context.colors.accent.withValues(alpha: 0.15),
+                      context.colors.background,
+                    ),
+                    minimum: 3,
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
               Text(
                 l10n.translate('discovery_queue_complete_title').toUpperCase(),
                 style: AppTypography.display(
-                  color: AppConstants.textColor,
+                  color: context.colors.text,
                   fontSize: 24,
                 ),
                 textAlign: TextAlign.center,
@@ -316,7 +341,11 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
                     .replaceAll('{reviewed}', '${_controller.reviewedCount}')
                     .replaceAll('{added}', '${_controller.addedCount}'),
                 style: AppTypography.sans(
-                  color: AppConstants.textMutedColor,
+                  color: MbPalette.ensureContrast(
+                    context.colors.textMuted,
+                    context.colors.background,
+                    minimum: 4.5,
+                  ),
                   fontSize: 15,
                   height: 1.5,
                 ),
@@ -350,139 +379,6 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
 
   // ─── Desktop View ─────────────────────────────────────────────────────────
 
-  Widget _buildDesktopView(
-    BuildContext context,
-    Series series,
-    LocalizationService l10n,
-  ) {
-    final titleLang = SettingsManager().defaultTitleLanguage;
-    final displayTitle = series.getDisplayTitle(titleLang);
-    final secondaryTitle =
-        series.romanizedTitle.isNotEmpty &&
-            series.romanizedTitle != displayTitle
-        ? series.romanizedTitle
-        : (series.nativeTitle.isNotEmpty && series.nativeTitle != displayTitle
-              ? series.nativeTitle
-              : null);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DesktopPageHeader(
-          title: l10n.translate('discovery_queue'),
-          subtitle: l10n
-              .translate('discovery_queue_progress')
-              .replaceAll('{current}', '${_controller.currentIndex + 1}')
-              .replaceAll('{total}', '${_controller.totalCount}')
-              .replaceAll('{remaining}', '${_controller.remainingCount}'),
-          leading: DesktopIconButton(
-            icon: Icons.arrow_back_rounded,
-            tooltip: l10n.translate('back'),
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          actions: [
-            DesktopPillButton(
-              label: l10n.translate('discovery_queue_skip'),
-              icon: Icons.skip_next_rounded,
-              onPressed: _controller.skip,
-            ),
-          ],
-        ),
-        LinearProgressIndicator(
-          value: _controller.progress,
-          color: AppConstants.accentColor,
-          backgroundColor: AppConstants.tertiaryBackground,
-          minHeight: 3,
-        ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(DesktopTokens.pagePadding),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 860),
-                child: DesktopCard(
-                  padding: const EdgeInsets.all(28),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Cover
-                      GestureDetector(
-                        onTap: () => _openSeriesDetail(series),
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: MbCover(
-                            url: series.coverUrl,
-                            width: 200,
-                            radius: 12,
-                            contentRating: series.contentRating,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 28),
-                      // Details & Actions
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            GestureDetector(
-                              onTap: () => _openSeriesDetail(series),
-                              child: MouseRegion(
-                                cursor: SystemMouseCursors.click,
-                                child: Text(
-                                  displayTitle,
-                                  style: AppTypography.display(
-                                    color: AppConstants.textColor,
-                                    fontSize: 24,
-                                    height: 1.2,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            if (secondaryTitle != null) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                secondaryTitle,
-                                style: AppTypography.sans(
-                                  color: AppConstants.textMutedColor,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ],
-                            const SizedBox(height: 14),
-                            _buildMetadataChips(series),
-                            const SizedBox(height: 12),
-                            _buildGenreTags(series),
-                            const SizedBox(height: 16),
-                            if (series.description.isNotEmpty) ...[
-                              Text(
-                                series.description,
-                                maxLines: 6,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTypography.sans(
-                                  color: AppConstants.textColor.withValues(
-                                    alpha: 0.85,
-                                  ),
-                                  fontSize: 14,
-                                  height: 1.5,
-                                ),
-                              ),
-                              const SizedBox(height: 24),
-                            ],
-                            _buildActionButtons(l10n),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   // ─── Mobile View ──────────────────────────────────────────────────────────
 
   Widget _buildMobileView(
@@ -497,8 +393,8 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
       children: [
         LinearProgressIndicator(
           value: _controller.progress,
-          color: AppConstants.accentColor,
-          backgroundColor: AppConstants.tertiaryBackground,
+          color: context.colors.progressIndicator,
+          backgroundColor: context.colors.surfaceRaised,
           minHeight: 3,
         ),
         Padding(
@@ -510,7 +406,11 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
                 .replaceAll('{total}', '${_controller.totalCount}')
                 .replaceAll('{remaining}', '${_controller.remainingCount}'),
             style: AppTypography.monoLabel(
-              color: AppConstants.textMutedColor,
+              color: MbPalette.ensureContrast(
+                context.colors.textMuted,
+                context.colors.background,
+                minimum: 4.5,
+              ),
               fontSize: 11,
             ),
           ),
@@ -540,7 +440,7 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
                       displayTitle,
                       textAlign: TextAlign.center,
                       style: AppTypography.display(
-                        color: AppConstants.textColor,
+                        color: context.colors.text,
                         fontSize: 20,
                         height: 1.25,
                       ),
@@ -558,7 +458,7 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
                     maxLines: 8,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.sans(
-                      color: AppConstants.textColor.withValues(alpha: 0.85),
+                      color: context.colors.text,
                       fontSize: 13.5,
                       height: 1.5,
                     ),
@@ -578,19 +478,20 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
   // ─── Shared Components ────────────────────────────────────────────────────
 
   Widget _buildMetadataChips(Series series) {
-    final double? ratingScore = double.tryParse(series.rating);
-
     return Wrap(
       spacing: 8,
       runSpacing: 6,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         if (series.type.isNotEmpty)
-          _chip(series.type.toUpperCase(), AppConstants.accentColor),
+          _chip(series.type.toUpperCase(), context.colors.accent),
         if (series.status.isNotEmpty)
-          _chip(series.status.toUpperCase(), AppConstants.textMutedColor),
-        if (ratingScore != null && ratingScore > 0)
-          MbRatingStars(rating: ratingScore, fontSize: 13),
+          _chip(series.status.toUpperCase(), context.colors.textMuted),
+        TitleCardTracking(
+          seriesId: series.id,
+          builder: (context, tracking) =>
+              TitleCardRating(series: series, tracking: tracking, fontSize: 13),
+        ),
       ],
     );
   }
@@ -607,14 +508,18 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: AppConstants.secondaryBackground,
+              color: context.colors.surface,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: AppConstants.borderColor),
+              border: Border.all(color: context.colors.border),
             ),
             child: Text(
               tag,
               style: AppTypography.sans(
-                color: AppConstants.textMutedColor,
+                color: MbPalette.ensureContrast(
+                  context.colors.textMuted,
+                  context.colors.surface,
+                  minimum: 4.5,
+                ),
                 fontSize: 11.5,
               ),
             ),
@@ -642,13 +547,25 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
           flex: 3,
           child: FilledButton.icon(
             onPressed: inProgress ? null : () => _addWithState(defaultTab),
+            style: inProgress
+                ? FilledButton.styleFrom(
+                    disabledBackgroundColor: context.colors.accent,
+                    disabledForegroundColor: context.colors.accentOn(
+                      context.colors.accent,
+                    ),
+                  )
+                : null,
             icon: inProgress
-                ? const SizedBox(
+                ? SizedBox(
                     width: 18,
                     height: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: MbPalette.ensureContrast(
+                        context.colors.onAccent,
+                        context.colors.accent,
+                        minimum: 3,
+                      ),
                     ),
                   )
                 : const Icon(Icons.bookmark_add_outlined, size: 18),
@@ -661,7 +578,6 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
         PopupMenuButton<String>(
           icon: const Icon(Icons.arrow_drop_down_rounded),
           tooltip: l10n.translate('import_add_as'),
-          color: AppConstants.secondaryBackground,
           onSelected: (state) => _addWithState(state),
           itemBuilder: (context) => [
             for (final s in _libraryStates)
@@ -669,7 +585,7 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
                 value: s,
                 child: Text(
                   l10n.translate(s),
-                  style: AppTypography.sans(color: AppConstants.textColor),
+                  style: AppTypography.sans(color: context.colors.text),
                 ),
               ),
           ],
@@ -678,15 +594,25 @@ class _DiscoveryQueueScreenState extends State<DiscoveryQueueScreen> {
     );
   }
 
-  Widget _chip(String label, Color color) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: 0.14),
-      borderRadius: BorderRadius.circular(AppConstants.pillRadius),
-    ),
-    child: Text(
-      label,
-      style: AppTypography.monoLabel(color: color, fontSize: 10.5),
-    ),
-  );
+  Widget _chip(String label, Color color) {
+    final background = context.colors.background;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(AppConstants.pillRadius),
+      ),
+      child: Text(
+        label,
+        style: AppTypography.monoLabel(
+          color: MbPalette.ensureContrast(
+            color,
+            Color.alphaBlend(color.withValues(alpha: 0.14), background),
+            minimum: 4.5,
+          ),
+          fontSize: 10.5,
+        ),
+      ),
+    );
+  }
 }

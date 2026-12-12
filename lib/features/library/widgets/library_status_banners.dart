@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/theme/app_typography.dart';
-import 'package:mangabaka_app/features/library/models/library_sync_status.dart';
-import 'package:mangabaka_app/features/library/widgets/library_status_banner.dart';
+import 'package:eirenyu/core/di/service_locator.dart';
+import 'package:eirenyu/core/network/backend_health_service.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/features/library/models/library_sync_status.dart';
+import 'package:eirenyu/features/library/widgets/library_status_banner.dart';
 
-/// The banners that sit above the library list when something needs saying:
-/// the server is unreachable, the last sync failed, or the local copy is
-/// known to be incomplete.
-///
-/// At most all three can apply at once, so they stack rather than replacing
-/// each other — each describes a different problem with a different remedy.
+/// Account-specific sync and import notices above the Library list.
 class LibraryStatusBanners extends StatelessWidget {
   /// Status messages belong to an active account session. Once the session
   /// has ended, the sign-in prompt is the complete state and stale sync
@@ -19,22 +17,15 @@ class LibraryStatusBanners extends StatelessWidget {
 
   final LibrarySyncStatus status;
 
-  /// True when the local library is known to be missing entries — the initial
-  /// import hit its page limit and never finished.
-  final bool isIncomplete;
-
   final VoidCallback onRetrySync;
   final VoidCallback onDismissError;
-  final VoidCallback onImportFullLibrary;
 
   const LibraryStatusBanners({
     super.key,
     required this.loggedIn,
     required this.status,
-    required this.isIncomplete,
     required this.onRetrySync,
     required this.onDismissError,
-    required this.onImportFullLibrary,
   });
 
   @override
@@ -42,49 +33,66 @@ class LibraryStatusBanners extends StatelessWidget {
     if (!loggedIn) return const SizedBox.shrink();
 
     final l10n = LocalizationService();
+    final colors = context.colors;
+    final showInitialImport =
+        status.initialImportIncomplete && !status.pageLimitReached;
+    final showLocalOutage =
+        status.isServerDown && !getIt.isRegistered<BackendHealthService>();
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (status.isServerDown)
+        if (showLocalOutage)
           LibraryStatusBanner(
-            message: l10n.translate('server_unreachable_warning'),
+            message: l10n.translate('backend_unreachable'),
             icon: Icons.cloud_off_rounded,
-            color: AppConstants.errorColor,
+            color: context.colors.error,
             action: _action(
+              context: context,
               label: l10n.translate('retry'),
-              color: AppConstants.errorColor,
+              color: context.colors.error,
               onPressed: onRetrySync,
             ),
           ),
-        // A specific sync error is only worth showing when the server is
-        // otherwise reachable; during an outage the banner above already
-        // explains it, and both at once is noise.
-        if (!status.isServerDown && status.error != null)
-          LibraryStatusBanner(
-            message: l10n
-                .translate('sync_failed')
-                .replaceAll('{message}', status.error!),
-            icon: Icons.error_outline_rounded,
-            color: AppConstants.errorColor,
-            onClose: onDismissError,
-          ),
-        if (isIncomplete)
+        if (status.pageLimitReached)
           LibraryStatusBanner(
             message: l10n.translate('library_limit_warning'),
             icon: Icons.warning_amber_rounded,
-            color: AppConstants.warningColor,
+            color: context.colors.warning,
             action: _action(
+              context: context,
               label: l10n.translate('update'),
-              color: AppConstants.warningColor,
-              onPressed: onImportFullLibrary,
+              color: context.colors.warning,
+              onPressed: onRetrySync,
             ),
+          ),
+        if (!status.isSyncing &&
+            (showInitialImport ||
+                (!status.isServerDown && status.error != null)))
+          LibraryStatusBanner(
+            message: showInitialImport
+                ? l10n.translate('library_initial_import_incomplete')
+                : l10n
+                      .translate('sync_failed')
+                      .replaceAll('{message}', l10n.translate(status.error!)),
+            icon: Icons.error_outline_rounded,
+            color: colors.error,
+            action: status.isServerDown
+                ? null
+                : _action(
+                    context: context,
+                    label: l10n.translate('retry'),
+                    color: colors.error,
+                    onPressed: onRetrySync,
+                  ),
+            onClose: showInitialImport ? null : onDismissError,
           ),
       ],
     );
   }
 
   Widget _action({
+    required BuildContext context,
     required String label,
     required Color color,
     required VoidCallback onPressed,
@@ -94,7 +102,14 @@ class LibraryStatusBanners extends StatelessWidget {
       child: Text(
         label,
         style: AppTypography.sans(
-          color: color,
+          color: MbPalette.ensureContrast(
+            color,
+            Color.alphaBlend(
+              color.withValues(alpha: 0.12),
+              context.colors.background,
+            ),
+            minimum: 4.5,
+          ),
           fontSize: 12,
           fontWeight: FontWeight.bold,
         ),

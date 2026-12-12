@@ -1,12 +1,14 @@
+import 'package:eirenyu/features/series/widgets/title_card_metadata.dart';
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/features/series/models/series.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/settings/settings_manager.dart';
-import 'package:mangabaka_app/core/utils/widget_utils.dart';
-import 'package:mangabaka_app/features/library/models/library_entry.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/features/series/widgets/entry_progress_overlay.dart';
-
+import 'package:eirenyu/features/series/models/series.dart';
+import 'package:eirenyu/core/settings/settings_manager.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
+import 'package:eirenyu/core/utils/widget_utils.dart';
+import 'package:eirenyu/features/library/models/library_entry.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/features/series/widgets/entry_progress_overlay.dart';
+import 'package:eirenyu/features/series/widgets/series_hero_cover.dart';
 
 class EntryListLayoutHelper {
   static Widget buildCoverImage({
@@ -14,18 +16,26 @@ class EntryListLayoutHelper {
     required String? heroTagPrefix,
     required double width,
     double? height,
-    BorderRadiusGeometry borderRadius = const BorderRadius.all(Radius.circular(12)),
+    Widget Function(Widget)? wrapCover,
+    BorderRadiusGeometry borderRadius = const BorderRadius.all(
+      Radius.circular(12),
+    ),
   }) {
-    final heroTag = heroTagPrefix != null 
-        ? '${heroTagPrefix}_${series.id}' 
+    final heroTag = heroTagPrefix != null
+        ? '${heroTagPrefix}_${series.id}'
         : 'series_cover_${series.id}';
 
-    return Hero(
+    final cover = Hero(
       tag: heroTag,
+      transitionOnUserGestures: true,
+      flightShuttleBuilder: (_, _, _, _, _) =>
+          SeriesCoverFlight(series: series),
       child: ListenableBuilder(
         listenable: SettingsManager(),
         builder: (context, _) {
-          final isBlurred = SettingsManager().blurredContentRatings.contains(series.contentRating.toLowerCase());
+          final isBlurred = SettingsManager().blurredContentRatings.contains(
+            series.contentRating.toLowerCase(),
+          );
           return ClipRRect(
             borderRadius: borderRadius,
             child: WidgetUtils.networkImage(
@@ -40,18 +50,34 @@ class EntryListLayoutHelper {
         },
       ),
     );
+    final animatedCover = Builder(
+      builder: (context) => HeroMode(
+        enabled: !MediaQuery.disableAnimationsOf(context),
+        child: cover,
+      ),
+    );
+    return wrapCover?.call(animatedCover) ?? animatedCover;
   }
 
   static Widget buildPlaceholder(double width, double? height) {
-    return Container(
-      width: width,
-      height: height ?? double.infinity,
-      color: AppConstants.tertiaryBackground,
-      child: Icon(
-        Icons.broken_image,
-        color: AppConstants.textMutedColor,
-        size: width > 50 ? 40 : 24,
-      ),
+    return Builder(
+      builder: (context) {
+        final colors = context.colors;
+        return Container(
+          width: width,
+          height: height ?? double.infinity,
+          color: colors.surfaceRaised,
+          child: Icon(
+            Icons.broken_image,
+            color: MbPalette.ensureContrast(
+              colors.textMuted,
+              colors.surfaceRaised,
+              minimum: 3,
+            ),
+            size: width > 50 ? 40 : 24,
+          ),
+        );
+      },
     );
   }
 
@@ -64,7 +90,7 @@ class EntryListLayoutHelper {
     required double cardWidth,
     required Series series,
     required LibraryEntry? entry,
-    required int? progressOverride,
+    required num? progressOverride,
     required SettingsManager settings,
     required LocalizationService l10n,
   }) {
@@ -83,7 +109,9 @@ class CoverOnlyGridItem extends StatelessWidget {
   final Series series;
   final String? heroTagPrefix;
   final LibraryEntry? entry;
-  final int? progressOverride;
+  final num? progressOverride;
+  final TitleCardRating? rating;
+  final Widget Function(Widget)? wrapCover;
 
   const CoverOnlyGridItem({
     super.key,
@@ -91,12 +119,14 @@ class CoverOnlyGridItem extends StatelessWidget {
     this.heroTagPrefix,
     this.entry,
     this.progressOverride,
+    this.rating,
+    this.wrapCover,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: AppConstants.secondaryBackground,
+      color: context.colors.surface,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: LayoutBuilder(
@@ -110,6 +140,7 @@ class CoverOnlyGridItem extends StatelessWidget {
               EntryListLayoutHelper.buildCoverImage(
                 series: series,
                 heroTagPrefix: heroTagPrefix,
+                wrapCover: wrapCover,
                 width: double.infinity,
                 borderRadius: BorderRadius.zero,
               ),
@@ -122,6 +153,16 @@ class CoverOnlyGridItem extends StatelessWidget {
                 settings: settings,
                 l10n: l10n,
               ),
+              if (rating case final rating?)
+                PositionedDirectional(
+                  bottom: 6,
+                  start: 6,
+                  end: 6,
+                  child: Align(
+                    alignment: AlignmentDirectional.bottomStart,
+                    child: TitleCardRatingBadge(rating: rating),
+                  ),
+                ),
             ],
           );
         },
@@ -135,7 +176,9 @@ class CompactGridItem extends StatelessWidget {
   final String? heroTagPrefix;
   final String displayTitle;
   final LibraryEntry? entry;
-  final int? progressOverride;
+  final num? progressOverride;
+  final TitleCardRating? rating;
+  final Widget Function(Widget)? wrapCover;
 
   const CompactGridItem({
     super.key,
@@ -144,6 +187,8 @@ class CompactGridItem extends StatelessWidget {
     required this.displayTitle,
     this.entry,
     this.progressOverride,
+    this.rating,
+    this.wrapCover,
   });
 
   @override
@@ -156,9 +201,11 @@ class CompactGridItem extends StatelessWidget {
         AspectRatio(
           aspectRatio: 0.65,
           child: Card(
-            color: AppConstants.secondaryBackground,
+            color: context.colors.surface,
             clipBehavior: Clip.antiAlias,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
             margin: EdgeInsets.zero,
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -170,6 +217,7 @@ class CompactGridItem extends StatelessWidget {
                     EntryListLayoutHelper.buildCoverImage(
                       series: series,
                       heroTagPrefix: heroTagPrefix,
+                      wrapCover: wrapCover,
                       width: double.infinity,
                       borderRadius: BorderRadius.zero,
                     ),
@@ -182,6 +230,16 @@ class CompactGridItem extends StatelessWidget {
                       settings: settings,
                       l10n: l10n,
                     ),
+                    if (rating case final rating?)
+                      PositionedDirectional(
+                        bottom: 6,
+                        start: 6,
+                        end: 6,
+                        child: Align(
+                          alignment: AlignmentDirectional.bottomStart,
+                          child: TitleCardRatingBadge(rating: rating),
+                        ),
+                      ),
                   ],
                 );
               },
@@ -194,10 +252,10 @@ class CompactGridItem extends StatelessWidget {
             child: Text(
               displayTitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppConstants.textColor,
-                    fontSize: 12,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: context.colors.text,
+                fontSize: 12,
+              ),
               maxLines: settings.compactGridTitleRows,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

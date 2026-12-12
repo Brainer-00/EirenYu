@@ -1,17 +1,19 @@
-import 'package:mangabaka_app/core/theme/app_typography.dart';
+import 'dart:async';
+import 'package:eirenyu/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/features/library/models/library_entry.dart';
-import 'package:mangabaka_app/features/series/models/series.dart';
-import 'package:mangabaka_app/features/series/widgets/state_selection_section.dart';
-import 'package:mangabaka_app/features/series/widgets/rating_icon_button.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
+import 'package:eirenyu/features/library/models/library_entry.dart';
+import 'package:eirenyu/features/series/models/series.dart';
+import 'package:eirenyu/features/series/widgets/state_selection_section.dart';
+import 'package:eirenyu/features/series/widgets/rating_icon_button.dart';
+import 'package:eirenyu/core/constants/app_constants.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
 
 class SeriesActionBar extends StatelessWidget {
   final Series series;
   final LibraryEntry? entry;
   final Function(String) onStateChanged;
-  final Function(int) onRatingChanged;
+  final FutureOr<void> Function(int) onRatingChanged;
   final VoidCallback onUpdateChapter;
   final VoidCallback onUpdateVolume;
   final LocalizationService l10n;
@@ -31,9 +33,12 @@ class SeriesActionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     if (entry == null) return const SizedBox.shrink();
 
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
-    final hasChapters = series.totalChapters.isNotEmpty && series.totalChapters != 'null';
-    final hasVolumes = series.finalVolume.isNotEmpty && series.finalVolume != 'null';
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+    final hasChapters =
+        series.totalChapters.isNotEmpty && series.totalChapters != 'null';
+    final hasVolumes =
+        series.finalVolume.isNotEmpty && series.finalVolume != 'null';
 
     return Column(
       children: [
@@ -85,13 +90,12 @@ class SeriesActionBar extends StatelessWidget {
       ],
     );
   }
-
 }
 
 class _ProgressButton extends StatelessWidget {
   final IconData icon;
   final String label;
-  final int value;
+  final num value;
   final String? total;
   final VoidCallback onTap;
 
@@ -105,10 +109,13 @@ class _ProgressButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayTotal = (total == null || total == 'null' || total!.isEmpty) ? '?' : total;
+    final displayTotal = (total == null || total == 'null' || total!.isEmpty)
+        ? '?'
+        : total;
+    final colors = context.colors;
 
     return Material(
-      color: AppConstants.secondaryBackground,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       child: InkWell(
         onTap: onTap,
@@ -118,24 +125,24 @@ class _ProgressButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             children: [
-              Icon(icon, size: 20, color: AppConstants.accentColor),
+              Icon(
+                icon,
+                size: 20,
+                color: colors.accentOn(colors.surface, minimum: 3.0),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   '$value / $displayTotal',
                   style: AppTypography.sans(
-                    color: AppConstants.textColor,
+                    color: colors.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Icon(
-                Icons.add,
-                size: 20,
-                color: AppConstants.textMutedColor,
-              ),
+              Icon(Icons.add, size: 20, color: colors.textMuted),
             ],
           ),
         ),
@@ -143,5 +150,3 @@ class _ProgressButton extends StatelessWidget {
     );
   }
 }
-
-

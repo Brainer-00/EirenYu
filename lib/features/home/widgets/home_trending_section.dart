@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/motion/app_motion.dart';
-import 'package:mangabaka_app/core/theme/app_typography.dart';
-import 'package:mangabaka_app/core/widgets/design/mb_screen_header.dart';
-import 'package:mangabaka_app/features/home/widgets/home_rail.dart';
-import 'package:mangabaka_app/features/series/models/series.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/constants/app_constants.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/motion/app_motion.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/core/widgets/design/mb_screen_header.dart';
+import 'package:eirenyu/features/home/widgets/home_rail.dart';
+import 'package:eirenyu/features/series/models/series.dart';
 
 /// The Trending block on Home: the "Rising the fastest" rail plus the content
 /// -type and time-window controls the web `/discover` page carries.
 class HomeTrendingSection extends StatelessWidget {
   final List<Series> series;
   final bool loading;
+  final bool failed;
 
   /// API `type` value, or null for every type.
   final String? selectedType;
@@ -27,6 +29,7 @@ class HomeTrendingSection extends StatelessWidget {
     super.key,
     required this.series,
     required this.loading,
+    this.failed = false,
     required this.selectedType,
     required this.window,
     required this.onTypeChanged,
@@ -52,7 +55,7 @@ class HomeTrendingSection extends StatelessWidget {
       children: [
         MbSectionHeader(title: l10n.translate('trending'), onAction: onViewAll),
         SizedBox(
-          height: 34,
+          height: MediaQuery.textScalerOf(context).scale(12.5) + 31.5,
           child: ListView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(
@@ -67,11 +70,15 @@ class HomeTrendingSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
               ],
-              Container(
-                width: 1,
-                height: 18,
-                margin: const EdgeInsets.fromLTRB(2, 8, 10, 8),
-                color: AppConstants.borderColor,
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 2, end: 10),
+                child: Center(
+                  child: Container(
+                    width: 1,
+                    height: 18,
+                    color: context.colors.border,
+                  ),
+                ),
               ),
               _Pill(
                 label: '7d',
@@ -93,6 +100,7 @@ class HomeTrendingSection extends StatelessWidget {
           showHeader: false,
           series: series,
           loading: loading,
+          failed: failed,
         ),
       ],
     );
@@ -120,17 +128,15 @@ class _Pill extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
-          color: selected
-              ? AppConstants.accentColor
-              : AppConstants.secondaryBackground,
+          color: selected ? context.colors.accent : context.colors.surface,
           borderRadius: BorderRadius.circular(AppConstants.pillRadius),
         ),
         child: Text(
           label,
           style: AppTypography.sans(
             color: selected
-                ? AppConstants.onAccent
-                : AppConstants.textMutedColor,
+                ? context.colors.onAccent
+                : context.colors.textMuted,
             fontSize: 12.5,
             fontWeight: FontWeight.w600,
           ),

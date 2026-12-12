@@ -1,10 +1,12 @@
-import 'package:mangabaka_app/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/app_typography.dart';
+import 'package:eirenyu/core/theme/theme_context.dart';
+import 'package:eirenyu/core/theme/eirenyu_palette.dart';
 import 'package:flutter/material.dart';
-import 'package:mangabaka_app/core/constants/app_constants.dart';
-import 'package:mangabaka_app/core/settings/settings_manager.dart';
-import 'package:mangabaka_app/core/localization/localization_service.dart';
-import 'package:mangabaka_app/core/settings/settings_enums.dart';
-import 'package:mangabaka_app/features/profile/widgets/settings/list_style_preview_item.dart';
+import 'package:eirenyu/core/constants/app_constants.dart';
+import 'package:eirenyu/core/settings/settings_manager.dart';
+import 'package:eirenyu/core/localization/localization_service.dart';
+import 'package:eirenyu/core/settings/settings_enums.dart';
+import 'package:eirenyu/features/profile/widgets/settings/list_style_preview_item.dart';
 
 class ListStyleDialogs {
   static String getListStyleName(AppListStyle style) {
@@ -77,8 +79,8 @@ class ListStyleDialogs {
     final settingsManager = SettingsManager();
 
     showModalBottomSheet(
+      showDragHandle: true,
       context: context,
-      backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (BuildContext dialogContext) {
         return ListenableBuilder(
@@ -86,80 +88,76 @@ class ListStyleDialogs {
           builder: (context, _) {
             final currentValue = currentValueGetter();
 
-            return Container(
-              decoration: BoxDecoration(
-                color: AppConstants.secondaryBackground,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(AppConstants.largeRadius),
+            return SingleChildScrollView(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: context.colors.surface,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(AppConstants.largeRadius),
+                  ),
                 ),
-              ),
-              padding: const EdgeInsets.fromLTRB(0, 12, 0, 40),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 32,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppConstants.tertiaryBackground,
-                        borderRadius: BorderRadius.circular(2),
+                padding: const EdgeInsets.fromLTRB(0, 12, 0, 40),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        title,
+                        style: AppTypography.display(
+                          color: context.colors.text,
+                          fontSize: 18,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Text(
-                      title,
-                      style: AppTypography.display(
-                        color: AppConstants.textColor,
-                        fontSize: 18,
+                    const SizedBox(height: 4),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        subtitle,
+                        style: AppTypography.sans(
+                          color: MbPalette.ensureContrast(
+                            context.colors.textMuted,
+                            context.colors.surface,
+                            minimum: 4.5,
+                          ),
+                          fontSize: 13,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Text(
-                      subtitle,
-                      style: AppTypography.sans(
-                        color: AppConstants.textMutedColor,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  SizedBox(
-                    height: 200,
-                    child: ScrollConfiguration(
-                      behavior: const ScrollBehavior().copyWith(
-                        scrollbars: false,
-                      ),
-                      child: ListView.separated(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        scrollDirection: Axis.horizontal,
-                        itemCount: AppListStyle.values.length,
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(width: 8),
-                        itemBuilder: (context, index) {
-                          final style = AppListStyle.values[index];
-                          final isSelected = currentValue == style;
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      height: 200,
+                      child: ScrollConfiguration(
+                        behavior: const ScrollBehavior().copyWith(
+                          scrollbars: false,
+                        ),
+                        child: ListView.separated(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          scrollDirection: Axis.horizontal,
+                          itemCount: AppListStyleExtension.selectable.length,
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(width: 8),
+                          itemBuilder: (context, index) {
+                            final style =
+                                AppListStyleExtension.selectable[index];
+                            final isSelected = currentValue == style;
 
-                          return ListStylePreviewItem(
-                            style: style,
-                            isSelected: isSelected,
-                            label: getListStyleName(style),
-                            onTap: () {
-                              onSelected(style);
-                            },
-                          );
-                        },
+                            return ListStylePreviewItem(
+                              style: style,
+                              isSelected: isSelected,
+                              label: getListStyleName(style),
+                              onTap: () {
+                                onSelected(style);
+                              },
+                            );
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },
