@@ -23,6 +23,8 @@ repository root in this order:
 
 ```sh
 dart run flutter_launcher_icons
+dart run tool/restore_alternate_icon_build_settings.dart
+dart run tool/generate_alternate_icons.dart --verify
 dart run tool/generate_splash_asset.dart
 dart run flutter_native_splash:create
 dart run tool/generate_splash_asset.dart --style-storyboard

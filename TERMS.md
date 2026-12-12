@@ -1,6 +1,6 @@
 # EirenYu Terms of Use
 
-Last updated: September 30, 2026
+Last updated: December 13, 2026
 
 These terms apply to the EirenYu application and repository. They do not replace or modify MangaBaka's terms for its website, accounts, APIs, or service.
 
@@ -26,7 +26,7 @@ Do not use EirenYu to abuse MangaBaka, circumvent service limits, misuse MangaBa
 
 ## Content and third-party rights
 
-EirenYu is a manga tracking app. It does not host or provide manga chapters, scanlations, or other copyrighted reading content.
+EirenYu is a manga tracking app. It does not host or provide manga chapters or scanlations. Profile information and banner images you choose to submit to MangaBaka remain subject to the service's terms and applicable third-party rights.
 
 Title information, cover artwork, brands, and other data retrieved from MangaBaka or third parties remain subject to the rights, licenses, attribution requirements, and policies of their respective owners and providers. See [Attribution & Data Sources](ATTRIBUTION.md).
 
