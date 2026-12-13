@@ -1,18 +1,18 @@
-# EirenYu — Open-source manga tracker for iPhone & iPad
+# EirenYu — Unofficial MangaBaka App for iOS (iPhone & iPad)
 
 <img src=".github/readme-images/eirenyu512.png" alt="EirenYu app icon" width="84" />
 
-**EirenYu** (formerly MangaBaka iOS) is a free, independent, open-source manga, manhwa, manhua and light novel tracking and discovery app for iPhone and iPad, built for [MangaBaka](https://mangabaka.org/).
+**EirenYu** (formerly MangaBaka iOS) is a free, open-source, unofficial app for [MangaBaka](https://mangabaka.org/) on iPhone and iPad. It is built specifically to let you access the MangaBaka database, manage your MangaBaka library and track your reading on iOS and iPadOS.
 
-Keep your reading library in one place, track chapter and volume progress, discover your next series, and explore your reading habits. Browse the catalogue as a guest or sign in with your MangaBaka account to manage your library.
+Sign in with your existing MangaBaka account to manage your manga, manhwa, manhua and light novel library, update chapter and volume progress, discover new titles and explore your reading statistics. You can also browse the MangaBaka catalogue without signing in.
 
 [Download the latest release](https://github.com/Brainer-00/EirenYu/releases/latest) · [Installation](#install-on-iphone-or-ipad) · [FAQ](#frequently-asked-questions) · [Community discussion](https://discord.com/channels/1345354242163998764/1555045381363081256)
 
-![EirenYu manga tracker on iPhone showing reading statistics, discovery, library filters, and chapter progress](.github/readme-images/eirenyu-readme-poster-4k.webp)
+![EirenYu MangaBaka iOS app showing reading statistics, discovery, library filters, and chapter progress on iPhone](.github/readme-images/eirenyu-readme-poster-4k.webp)
 
 ## Features
 
-### Track and organize your reading
+### Manage your MangaBaka library
 
 - Track chapters, volumes, reading status, personal ratings, rereads, dates and notes.
 - Organize your library with My Lists, search alternative titles, and filter or sort by reading status, format, genres, tags, rating and more.
@@ -62,9 +62,9 @@ EirenYu supports **iOS and iPadOS 15 or later**. It is currently distributed thr
 
 ## Frequently asked questions
 
-### What is EirenYu, and how is it related to MangaBaka?
+### Is there a MangaBaka app for iPhone or iPad?
 
-EirenYu is an independent iOS/iPadOS client for the MangaBaka database and tracking platform. MangaBaka supplies the catalogue and account-backed library; EirenYu provides a mobile interface for tracking, organizing and discovering titles. It is not an official MangaBaka app or endorsed by the service.
+EirenYu is an independently maintained MangaBaka app for iOS and iPadOS. It connects directly to the MangaBaka API so you can browse the database, manage your existing MangaBaka library, update reading progress and discover titles on your Apple device. It is available as a free, open-source IPA through GitHub. EirenYu is not the official MangaBaka app and is not affiliated with or endorsed by MangaBaka.
 
 ### Is EirenYu a manga reader or a manga tracker?
 
@@ -74,9 +74,9 @@ It is a tracking and discovery app. You can browse title information, record wha
 
 Yes. You can discover and track manga, Korean manhwa, Chinese manhua, light novels and other formats available in the MangaBaka catalogue. Search and filter by format, title, genres, themes and other supported metadata.
 
-### Do I need an account, and will my MangaBaka library sync?
+### Can I use my existing MangaBaka account and library on iOS?
 
-You can browse and search as a guest. Sign in with MangaBaka to manage your library, save reading progress and use personalized account features. EirenYu uses the MangaBaka API to read and update your account's library, so the same account can be used on MangaBaka's website. Internet access is required for fresh catalogue data and server synchronization; EirenYu is not a fully offline catalogue.
+Yes. Sign in with your existing MangaBaka account to access your library, save reading progress and use personalized account features. EirenYu reads and updates your account's library through the MangaBaka API, so you can manage the same library on your iPhone, iPad and the MangaBaka website. Guest browsing and search are also available. Internet access is required for fresh catalogue data and server synchronization; EirenYu is not a fully offline catalogue.
 
 ### Can I use EirenYu with AniList, MyAnimeList or other trackers?
 
