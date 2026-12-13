@@ -35,7 +35,7 @@ Sign in with your existing MangaBaka account to manage your manga, manhwa, manhu
 ### Make it yours
 
 - Choose curated light and dark themes, custom accent colors and 32 alternate Home Screen icons.
-- Pick from five list and grid layouts, with shared or separate Library and Browse styles.
+- Pick from four selectable list and grid layouts, with shared or separate Library and Browse styles.
 - Customize chapter/volume progress displays, Stack cover styles, title languages and content preferences.
 - Use layouts adapted for iPhone and iPad, with reduced-motion and accessibility improvements.
 
