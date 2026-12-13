@@ -1,0 +1,34 @@
+# EirenYu — Unofficial MangaBaka app for iOS
+
+> EirenYu (formerly MangaBaka iOS) is a free, independently maintained, open-source app for using MangaBaka on iPhone and iPad.
+
+EirenYu uses MangaBaka's catalogue and account API to manage manga, manhwa, manhua and light novel libraries, reading progress, ratings, lists, Stacks, recommendations and statistics. It supports guest catalogue browsing, personalized discovery, title search, library imports and exports, and customizable appearance.
+
+- Platforms: iOS and iPadOS 15 or later.
+- Distribution: unsigned IPA on GitHub Releases; signing and sideloading are required.
+- License: Apache-2.0 for application source code.
+- MangaBaka account: required to manage the account-backed library; guest browsing is available.
+- AniList and other supported tracker imports are transfers, not continuous two-way synchronization.
+- EirenYu is a tracking and discovery app, not a manga reader. It does not host or display chapters.
+- EirenYu is unofficial and is not affiliated with or endorsed by MangaBaka. The original upstream app is Oazzies/MangaBaka-App.
+
+## Project information
+
+- [README](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/README.md): features, installation instructions and practical FAQ.
+- [Source repository](https://github.com/Brainer-00/EirenYu): application source and project history.
+- [Latest release](https://github.com/Brainer-00/EirenYu/releases/latest): current IPA, checksum and release notes.
+- [Release notes for v2.0.0](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/docs/releases/v2.0.0.md): detailed v2 features.
+- [MangaBaka](https://mangabaka.org/): underlying database and account service.
+
+## Support and policies
+
+- [GitHub Issues](https://github.com/Brainer-00/EirenYu/issues): bug reports and feature requests.
+- [Privacy policy](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/PRIVACY.md): account data, local storage and network requests.
+- [Terms](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/TERMS.md): application terms.
+- [Attribution](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/ATTRIBUTION.md): upstream software and data sources.
+- [License](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/LICENSE): application source license.
+- [Security policy](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/SECURITY.md): private vulnerability reporting.
+
+## Optional
+
+- [Community discussion](https://discord.com/channels/1345354242163998764/1555045381363081256): project thread on MangaBaka's Discord; server access required.

@@ -1,0 +1,10 @@
+# GitHub Pages publishes this directory. Keep internal development documents
+# on GitHub rather than generating duplicate public site pages.
+exclude:
+  - OAUTH.md
+  - PERFORMANCE_PROFILING.md
+  - RELEASE_CHECKLIST.md
+  - RELEASE_HISTORY_V1.md
+  - releases
+  - stacks-api-contract-audit.md
+  - stacks-architecture-and-data-safety-audit.md
