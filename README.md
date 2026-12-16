@@ -6,7 +6,7 @@
 
 Sign in with your existing MangaBaka account to manage your manga, manhwa, manhua and light novel library, update chapter and volume progress, discover new titles and explore your reading statistics. You can also browse the MangaBaka catalogue without signing in.
 
-[Download the latest release](https://github.com/Brainer-00/EirenYu/releases/latest) · [Installation](#install-on-iphone-or-ipad) · [FAQ](#frequently-asked-questions) · [Community discussion](https://discord.com/channels/1345354242163998764/1555045381363081256)
+[Download the latest release](https://github.com/Brainer-00/EirenYu/releases/latest) · [Installation](#install-on-iphone-or-ipad) · [FAQ](#frequently-asked-questions) · [💬 Discord forum](https://discord.com/channels/1345354242163998764/1555045381363081256)
 
 ![EirenYu MangaBaka iOS app showing reading statistics, discovery, library filters, and chapter progress on iPhone](.github/readme-images/eirenyu-readme-poster-4k.webp)
 
@@ -102,9 +102,15 @@ EirenYu's application code is available under the [Apache License 2.0](LICENSE),
 
 This repository's published app targets iPhone and iPad. The current release is an unsigned IPA distributed through GitHub; no Android or App Store release is provided here.
 
-## Help and contributions
+## Community, updates and support
 
-Found a bug, unexpected behavior or a feature you would like to see? Report it in [GitHub Issues](https://github.com/Brainer-00/EirenYu/issues) or the [EirenYu discussion thread on MangaBaka's Discord](https://discord.com/channels/1345354242163998764/1555045381363081256).
+**[💬 EirenYu Discord forum](https://discord.com/channels/1345354242163998764/1555045381363081256)**
+
+EirenYu has a dedicated project discussion in the `#share-your-project` forum on the official MangaBaka Discord server. Follow the thread for EirenYu release announcements and updates, ask questions, report app bugs or unexpected behavior, and share feature requests or suggestions.
+
+Not a member yet? [Join the official MangaBaka Discord server](https://mangabaka.org/discord), then open the [EirenYu project thread](https://discord.com/channels/1345354242163998764/1555045381363081256) and follow it to keep up with new posts.
+
+You can also report bugs or request features through [GitHub Issues](https://github.com/Brainer-00/EirenYu/issues). EirenYu is independently maintained; its project thread is hosted in the MangaBaka community, but the app is not an official MangaBaka release.
 
 Include your app version, iOS/iPadOS version, steps to reproduce and relevant screenshots if possible. Remove personal information and credentials before sharing logs. Report security issues privately using the [security policy](SECURITY.md).
 
