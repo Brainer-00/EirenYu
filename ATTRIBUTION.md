@@ -4,13 +4,13 @@
 
 EirenYu is independently maintained by [Brainer-00](https://github.com/Brainer-00) and project contributors. It is not an official MangaBaka release and is not affiliated with or endorsed by MangaBaka, Oazzies, or the original maintainers.
 
-## Upstream application code
+## Project origins and code attribution
 
-EirenYu is derived from the open-source [Oazzies/MangaBaka-App](https://github.com/Oazzies/MangaBaka-App), originally maintained by Oazzies and contributors.
+EirenYu began with an early version of the open-source [Oazzies/MangaBaka-App](https://github.com/Oazzies/MangaBaka-App) by Oazzies and contributors. EirenYu's subsequent development and releases are managed independently in this repository, with its own architecture changes, features, interface, bug fixes and iOS release tooling. The original project is credited for the starting code and any specifically reused material, not as the maintainer or source of ongoing EirenYu releases.
 
-The mobile transfer hub adapts the segmented navigation, compact source cards and separate acquisition, review and export steps from the Apache-2.0 upstream implementation. EirenYu uses its own matching, scoped writes and import reconciliation for those steps. [Pinned upstream transfer source](https://github.com/Oazzies/MangaBaka-App/tree/60c5e51c29a7451949f676eaf3aa19f902bc0328/lib/features/library/import)
+The mobile transfer hub incorporates an adaptation of the segmented navigation, compact source cards and separate acquisition, review and export steps from the credited Apache-2.0 implementation. EirenYu uses its own matching, scoped writes and import reconciliation for those steps. [Pinned upstream transfer source](https://github.com/Oazzies/MangaBaka-App/tree/60c5e51c29a7451949f676eaf3aa19f902bc0328/lib/features/library/import)
 
-The upstream application code and this repository's application code are distributed under the [Apache License 2.0](LICENSE), as applicable. Upstream attribution is a permanent part of this project and should not be removed.
+The original application code and EirenYu's application code are distributed under the [Apache License 2.0](LICENSE), as applicable. Original copyright, license and attribution notices remain part of this project and should not be removed.
 
 ## MangaBaka service and data
 

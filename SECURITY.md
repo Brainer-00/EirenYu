@@ -37,7 +37,7 @@ Security reports relevant to this repository include issues involving:
 - update and release handling; and
 - dependencies used by this project.
 
-Issues affecting the upstream MangaBaka service, API, website, or infrastructure should be reported to the appropriate MangaBaka maintainers instead.
+Issues affecting the separate MangaBaka service, API, website, or infrastructure should be reported to the appropriate MangaBaka maintainers instead.
 
 Ordinary non-sensitive questions about this project's privacy documentation may use repository Issues. Vulnerability details and security-sensitive personal information must remain in GitHub's private vulnerability-reporting channel.
 

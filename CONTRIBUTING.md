@@ -2,9 +2,9 @@
 
 Thanks for your interest in contributing to **EirenYu**!
 
-EirenYu is an independent open-source manga tracking app for iPhone and iPad built for the MangaBaka database and tracking platform. [Upstream and third-party credits](ATTRIBUTION.md)
+EirenYu is an independent open-source manga tracking app for iPhone and iPad built for the MangaBaka database and tracking platform. [Project origins and third-party credits](ATTRIBUTION.md)
 
-This repository is maintained by [Brainer-00](https://github.com/Brainer-00) and contributors. It focuses on a native-feeling iPhone/iPad experience, iOS compatibility, sideloading, release tooling, privacy-conscious account integration, documentation.
+Development and releases are maintained independently in this repository by [Brainer-00](https://github.com/Brainer-00) and contributors. EirenYu originated from an early version of MangaBaka App and follows its own development path. It focuses on a native-feeling iPhone/iPad experience, iOS compatibility, sideloading, release tooling, privacy-conscious account integration and documentation.
 
 EirenYu is not an official MangaBaka release and has no official affiliation or endorsement.
 
@@ -193,6 +193,6 @@ keys and file structure and avoid unrelated machine-generated rewrites.
 
 ## License
 
-EirenYu is distributed under the Apache License 2.0 in accordance with the license of the upstream MangaBaka App.
+EirenYu is distributed under the Apache License 2.0. Original copyright and license notices are retained for code and material reused from MangaBaka App; see [Attribution](ATTRIBUTION.md).
 
 By contributing code to this repository, you agree that your contribution may be distributed under the repository's license.

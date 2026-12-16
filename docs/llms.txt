@@ -10,7 +10,7 @@ EirenYu uses MangaBaka's catalogue and account API to manage manga, manhwa, manh
 - MangaBaka account: required to manage the account-backed library; guest browsing is available.
 - AniList and other supported tracker imports are transfers, not continuous two-way synchronization.
 - EirenYu is a tracking and discovery app, not a manga reader. It does not host or display chapters.
-- EirenYu is unofficial and is not affiliated with or endorsed by MangaBaka. The original upstream app is Oazzies/MangaBaka-App.
+- EirenYu is unofficial and is not affiliated with or endorsed by MangaBaka. It began with an early version of Oazzies/MangaBaka-App; subsequent development and releases are managed independently in the EirenYu repository. See Attribution for specific original code and reused material credits.
 
 ## Project information
 
@@ -25,7 +25,7 @@ EirenYu uses MangaBaka's catalogue and account API to manage manga, manhwa, manh
 - [GitHub Issues](https://github.com/Brainer-00/EirenYu/issues): bug reports and feature requests.
 - [Privacy policy](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/PRIVACY.md): account data, local storage and network requests.
 - [Terms](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/TERMS.md): application terms.
-- [Attribution](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/ATTRIBUTION.md): upstream software and data sources.
+- [Attribution](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/ATTRIBUTION.md): project origins, original code credits and data sources.
 - [License](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/LICENSE): application source license.
 - [Security policy](https://raw.githubusercontent.com/Brainer-00/EirenYu/main/SECURITY.md): private vulnerability reporting.
 
